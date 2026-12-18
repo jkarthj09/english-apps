@@ -1,0 +1,1419 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>네 단어 사진 말하기</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#e9edf2; --card:#ffffff; --card2:#f3f6fa; --card3:#e7edf4;
+  --line:#dfe5ed; --line2:#eef2f7; --edge:#c6d1de;
+  --ink:#0e151d; --ink2:#2e3a48; --muted:#5b6675; --faint:#8b96a5;
+  --brand:#12655a; --brand2:#0d4d45; --brandsoft:#dbedea; --on-brand:#ffffff;
+  --hot:#bd5228; --hotsoft:#fae7de;
+  --s1:#ad5527; --s1s:#faeade; --s2:#12655a; --s2s:#dbedea; --s3:#39599c; --s3s:#e5ebf7;
+  --sh1:0 1px 2px rgba(14,21,29,.06);
+  --sh2:0 2px 4px rgba(14,21,29,.05), 0 14px 32px -20px rgba(14,21,29,.55);
+  --sh3:0 4px 10px rgba(14,21,29,.07), 0 28px 56px -30px rgba(14,21,29,.6);
+  --kr:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --disp:"Do Hyeon","IBM Plex Sans KR",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#090d12; --card:#131a22; --card2:#19212b; --card3:#1f2833;
+  --line:#242e3a; --line2:#1d2530; --edge:#33404f;
+  --ink:#e9eff6; --ink2:#c3ceda; --muted:#8e9bab; --faint:#6b7889;
+  --brand:#4bc3ac; --brand2:#6ed3bf; --brandsoft:#0f2b27; --on-brand:#05100e;
+  --hot:#f0895c; --hotsoft:#2b1811;
+  --s1:#e29a68; --s1s:#291d15; --s2:#4bc3ac; --s2s:#0f2724; --s3:#88a8e6; --s3s:#161e2d;
+  --sh1:0 1px 2px rgba(0,0,0,.55);
+  --sh2:0 2px 6px rgba(0,0,0,.5), 0 16px 34px -22px rgba(0,0,0,1);
+  --sh3:0 6px 14px rgba(0,0,0,.55), 0 30px 60px -32px rgba(0,0,0,1);
+}}
+:root[data-theme="dark"]{
+  --paper:#090d12; --card:#131a22; --card2:#19212b; --card3:#1f2833;
+  --line:#242e3a; --line2:#1d2530; --edge:#33404f;
+  --ink:#e9eff6; --ink2:#c3ceda; --muted:#8e9bab; --faint:#6b7889;
+  --brand:#4bc3ac; --brand2:#6ed3bf; --brandsoft:#0f2b27; --on-brand:#05100e;
+  --hot:#f0895c; --hotsoft:#2b1811;
+  --s1:#e29a68; --s1s:#291d15; --s2:#4bc3ac; --s2s:#0f2724; --s3:#88a8e6; --s3s:#161e2d;
+  --sh1:0 1px 2px rgba(0,0,0,.55);
+  --sh2:0 2px 6px rgba(0,0,0,.5), 0 16px 34px -22px rgba(0,0,0,1);
+  --sh3:0 6px 14px rgba(0,0,0,.55), 0 30px 60px -32px rgba(0,0,0,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--kr);font-size:15px;
+  line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+.wrap{max-width:600px;margin:0 auto;padding:0 15px 118px}
+.hidden{display:none!important}
+
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:7px;padding:15px 0 12px;
+  background:linear-gradient(var(--paper) 74%,rgba(0,0,0,0))}
+.mark{flex:1;display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden}
+.mark b{font-family:var(--disp);font-size:19px;font-weight:400;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mark i{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.04em;
+  color:var(--brand);background:var(--brandsoft);padding:3px 6px;border-radius:5px;white-space:nowrap;flex:0 0 auto}
+.ib{position:relative;width:37px;height:37px;border-radius:11px;display:grid;place-items:center;
+  color:var(--muted);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh1);
+  transition:color .15s,border-color .15s,transform .08s}
+.ib:hover{color:var(--ink);border-color:var(--edge)}
+.ib:active{transform:scale(.94)}
+.ib svg{width:18px;height:18px}
+.ib .dot{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;
+  background:var(--brand);color:var(--on-brand);font-family:var(--mono);font-size:10px;font-weight:600;
+  display:grid;place-items:center;line-height:1;border:2px solid var(--paper)}
+
+.deck{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh3)}
+.shot{position:relative;aspect-ratio:4/3;background:var(--card3);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;animation:pop .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.tag{position:absolute;top:11px;left:11px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:#fff;
+  background:rgba(10,16,22,.55);padding:5px 11px;border-radius:20px;backdrop-filter:blur(8px)}
+.num{position:absolute;top:11px;right:11px;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.09em;color:#fff;background:rgba(10,16,22,.55);padding:5px 9px;border-radius:20px;
+  backdrop-filter:blur(8px)}
+.redo{position:absolute;right:11px;bottom:11px;display:flex;align-items:center;gap:5px;color:#fff;
+  background:rgba(10,16,22,.55);font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:20px;
+  backdrop-filter:blur(8px);transition:background .15s}
+.redo:hover{background:rgba(10,16,22,.8)}
+.redo svg{width:13px;height:13px}
+
+.state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;text-align:center;padding:26px;background:var(--card2);overflow:hidden}
+.state>*{position:relative}
+.glow{position:absolute;inset:0;background:linear-gradient(105deg,var(--card2) 26%,var(--card3) 46%,var(--card2) 66%);
+  background-size:230% 100%;animation:glow 1.7s linear infinite}
+@keyframes glow{from{background-position:200% 0}to{background-position:-70% 0}}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);
+  animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.state .big{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
+.state .sm{font-size:12px;color:var(--muted);max-width:34ch;line-height:1.65;margin:0}
+.state .kw{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.02em}
+.state .row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.state .ico{width:44px;height:44px;border-radius:13px;background:var(--brandsoft);color:var(--brand);
+  display:grid;place-items:center}
+.state .ico svg{width:22px;height:22px}
+.pill{padding:9px 15px;border-radius:11px;font-size:12.5px;font-weight:600;background:var(--brand);color:var(--on-brand)}
+.pill.q{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.warnc{color:var(--hot);font-weight:600}
+
+.sec{padding:15px 16px;border-top:1px solid var(--line2)}
+.lab{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.lab h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+.lab .must{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--brand);background:var(--brandsoft);
+  padding:3px 8px;border-radius:6px}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0}
+.words li{list-style:none;background:var(--card2);border:1px solid var(--line2);border-radius:13px;
+  padding:10px 12px;min-width:0}
+.words .en{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.25;overflow-wrap:break-word}
+.words .ko{display:block;font-size:11.5px;color:var(--faint);line-height:1.4;margin-top:2px}
+.whyBtn{margin-top:10px;font-size:11.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.whyBtn:hover{color:var(--ink)}
+.whyBox{margin:9px 0 0;padding:10px 12px;background:var(--card2);border:1px solid var(--line2);border-radius:11px;font-family:var(--mono);font-size:11px;line-height:1.65;color:var(--muted);word-break:break-word}
+
+.clockwrap{padding:17px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:11px;
+  border-top:1px solid var(--line2)}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tr{stroke:var(--line)}
+.ring .pr{stroke:var(--brand);stroke-dasharray:351.9;transition:stroke-dashoffset .35s linear,stroke .3s}
+.ring.go2 .pr{stroke:var(--hot)}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring .tm{font-family:var(--mono);font-size:29px;font-weight:600;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;line-height:1}
+.ring.go2 .tm{color:var(--hot)}
+.ring .st{font-size:10.5px;font-weight:600;color:var(--faint)}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.55;max-width:34ch;margin:0}
+.hint b{color:var(--ink);font-weight:600}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:12px 15px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(0,0,0,0),var(--paper) 42%)}
+.dock .in{max-width:600px;margin:0 auto;display:flex;gap:8px}
+.btn{height:54px;border-radius:15px;background:var(--card);border:1px solid var(--line);font-size:14.5px;
+  font-weight:600;letter-spacing:-.01em;box-shadow:var(--sh1);color:var(--muted);display:flex;
+  align-items:center;justify-content:center;gap:6px;transition:transform .08s,border-color .15s,background .15s}
+.btn:hover{color:var(--ink);border-color:var(--edge)}
+.btn:active{transform:translateY(1.5px)}
+.btn.side{flex:0 0 82px;font-size:13.5px}
+.btn.go{flex:1;background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:var(--sh2);font-size:16px}
+.btn.go:hover{background:var(--brand2);border-color:var(--brand2);color:var(--on-brand)}
+.btn.go.hotbtn{background:var(--hot);border-color:var(--hot);color:#fff}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn svg{width:16px;height:16px}
+
+.ans{margin-top:20px;display:grid;gap:11px;scroll-margin-top:76px}
+.ahead{display:flex;align-items:baseline;gap:9px;padding:0 4px 1px}
+.ahead h2{margin:0;font-family:var(--disp);font-size:17px;font-weight:400}
+.ahead span{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh1)}
+.step .hd{display:flex;align-items:center;gap:10px;padding:13px 15px 11px}
+.step .n{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  font-family:var(--mono);font-size:12.5px;font-weight:600;color:#fff}
+.step .ti{font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.step .ti small{font-weight:500;color:var(--faint);font-size:12px;margin-left:6px}
+.step .ct{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.step .bd{padding:0 15px 14px}
+.s1{border-top:4px solid var(--s1)} .s1 .n{background:var(--s1)}
+.s2{border-top:4px solid var(--s2)} .s2 .n{background:var(--s2)}
+.s3{border-top:4px solid var(--s3)} .s3 .n{background:var(--s3)}
+.line+.line{margin-top:13px;padding-top:13px;border-top:1px solid var(--line2)}
+.fm{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--card2);
+  border:1px solid var(--line2);border-radius:6px;padding:3px 8px;margin-bottom:8px;line-height:1.5}
+.eng{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink);word-break:normal}
+.eng mark{background:none;color:inherit;font-weight:600;text-decoration:underline;
+  text-decoration-thickness:2.5px;text-underline-offset:4px}
+.s1 .eng mark{text-decoration-color:var(--s1)}
+.s2 .eng mark{text-decoration-color:var(--s2)}
+.s3 .eng mark{text-decoration-color:var(--s3)}
+.why{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:7px}
+.memo{background:var(--card2);border:1px solid var(--line2);border-radius:18px;padding:14px 16px}
+.memo h3{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.memo ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.memo li{display:flex;gap:9px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.memo li>span{flex:1;min-width:0}
+.memo li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--edge);margin-top:8px}
+.memo b{color:var(--ink2);font-weight:600}
+.foot{text-align:center;font-size:11.5px;color:var(--faint);line-height:1.75;margin:24px 0 0}
+
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(6,10,14,.55);backdrop-filter:blur(3px)}
+.sheet.open{display:flex;animation:fadein .18s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sheet .pan{width:100%;max-width:600px;background:var(--card);border:1px solid var(--line);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow:auto;animation:up .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(26px)}to{transform:none}}
+.grab{width:40px;height:4px;border-radius:99px;background:var(--edge);margin:6px auto 14px}
+.sheet h3{font-family:var(--disp);font-size:18px;font-weight:400;margin:0 0 5px}
+.sheet .sub{font-size:12.5px;color:var(--muted);margin:0 0 18px;line-height:1.65}
+.fld{margin-bottom:18px}
+.fld>label{display:block;font-size:11.5px;font-weight:600;color:var(--faint);margin-bottom:9px}
+.segs{display:flex;gap:7px;flex-wrap:wrap}
+.seg{padding:9px 14px;border-radius:11px;background:var(--card2);border:1px solid var(--line);
+  font-size:13px;font-weight:500;transition:background .12s,transform .08s}
+.seg:active{transform:scale(.96)}
+.seg.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-bottom:16px}
+.cell{position:relative;aspect-ratio:1;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell .tg{position:absolute;left:5px;bottom:5px;right:24px;font-size:9.5px;font-weight:600;color:#fff;
+  background:rgba(10,16,22,.68);padding:2px 6px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell .x{position:absolute;top:5px;right:5px;width:21px;height:21px;border-radius:7px;background:rgba(10,16,22,.68);
+  color:#fff;display:grid;place-items:center;font-size:13px;line-height:1}
+.stat{display:flex;gap:16px;font-family:var(--mono);font-size:12px;color:var(--muted);
+  border-top:1px solid var(--line2);padding-top:14px}
+.stat b{color:var(--ink);font-weight:600}
+.qrbox{margin-top:12px;background:#fff;border:1px solid #dbe2ea;border-radius:18px;padding:18px 16px;text-align:center}
+.qrbox canvas{width:224px;height:224px;max-width:100%;image-rendering:pixelated;display:block;margin:0 auto;border-radius:4px}
+.qrbox .u{font-family:var(--mono);font-size:11px;color:#2e3a48;word-break:break-all;margin:13px 0 0;line-height:1.55}
+.qrbox .h{font-size:11.5px;color:#5b6675;margin:9px 0 0;line-height:1.65}
+.qrbox .bad{color:#bd5228;font-weight:600}
+.fade{animation:rise .3s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step:nth-child(3){animation-delay:.06s}.step:nth-child(4){animation-delay:.12s}.memo{animation-delay:.18s}
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <span class="mark"><b>사진 말하기</b><i id="srcTag">AI 생성</i><i id="verTag" style="background:var(--card2);color:var(--muted)">v8</i></span>
+    <button class="ib" id="btnTheme" aria-label="화면 모드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+    <button class="ib" id="btnLib" aria-label="내 사진"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3.5 16.5l4.8-4.3 3.4 3 3-2.4 5.8 5"/></svg><span class="dot hidden" id="libDot">0</span></button>
+    <button class="ib" id="btnSet" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M17.5 7H20M4 17h3.5M12 17h8"/><circle cx="15" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg></button>
+  </header>
+
+  <div class="deck">
+    <div class="shot" id="shot"></div>
+    <div class="sec">
+      <div class="lab"><h2 id="themeLab">—</h2><span class="must">4개 전부 쓰기</span></div>
+      <ul class="words" id="words"></ul>
+      <button id="btnWhy" class="whyBtn">사진에 뭘 요청했는지 보기</button>
+      <p class="whyBox hidden" id="whyBox"></p>
+    </div>
+    <div class="clockwrap">
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="56"/><circle class="pr" id="prog" cx="60" cy="60" r="56"/></svg>
+        <div class="mid"><span class="tm" id="clock">00:30</span><span class="st" id="stage">준비</span></div>
+      </div>
+      <p class="hint" id="hint">사진 보고 준비되면 <b>시작</b></p>
+    </div>
+  </div>
+
+  <div class="ans hidden" id="ans"></div>
+  <p class="foot">Step 1 도입부 · Step 2 전개부 · Step 3 결론부<br>정답은 예시야 — 공식만 가져가서 네 문장으로 바꿔 말하기</p>
+</div>
+
+<div class="dock"><div class="in">
+  <button class="btn side" id="btnAns">정답</button>
+  <button class="btn go" id="btnGo">시작</button>
+  <button class="btn side" id="btnNext">다음</button>
+</div></div>
+
+<div class="sheet" id="libSheet"><div class="pan">
+  <div class="grab"></div>
+  <h3>내 사진</h3>
+  <p class="sub">수업에서 쓰는 AI 이미지를 넣어두면 그 사진으로 연습할 수 있어. 사진은 <b>이 브라우저에만</b> 저장되고 어디로도 올라가지 않아.</p>
+  <div class="fld"><label>추가할 사진의 주제</label><div class="segs" id="segTag"></div></div>
+  <div style="display:flex;gap:8px;margin-bottom:18px">
+    <button class="btn go" id="btnPick" style="height:50px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>사진 고르기</button>
+  </div>
+  <input type="file" id="fileIn" accept="image/*" multiple class="hidden">
+  <div class="grid" id="grid"></div>
+  <p class="sub" id="libTip"></p>
+  <div style="display:flex;gap:8px"><button class="btn" id="btnLibX" style="flex:1">닫기</button></div>
+</div></div>
+
+<div class="sheet" id="setSheet"><div class="pan">
+  <div class="grab"></div>
+  <h3>설정</h3>
+  <p class="sub">실제 수행평가처럼 사진 보자마자 바로 말해보는 게 목표야.</p>
+  <div class="fld"><label>사진</label><div class="segs" id="segSrc"></div></div>
+  <div class="fld"><label>사진 화질</label><div class="segs" id="segModel"></div></div>
+  <div class="fld"><label>타이머</label><div class="segs" id="segAuto"></div>
+    <p class="sub" style="margin:9px 0 0">자동 시작이면 사진이 뜨는 순간 준비 시간이 바로 흘러가. 실전이랑 같은 조건.</p></div>
+  <div class="fld"><label>미리 받아두기</label>
+    <button class="btn" id="btnPre" style="width:100%">다음 20문제 사진 미리 받기</button>
+    <p class="sub" style="margin:9px 0 0">무료 서버가 회선 하나당 15초에 한 장만 만들어줘서, 학교에서 여럿이 동시에 쓰면 계속 밀려. 집에서 미리 받아두면 그 다음부터는 기다릴 필요 없어. <span id="preProg" style="font-family:var(--mono)"></span> <span id="preWarn" class="warnc"></span></p>
+  </div>
+  <div class="fld"><label>준비 시간</label><div class="segs" id="segPrep"></div></div>
+  <div class="fld"><label>말하기 시간</label><div class="segs" id="segTalk"></div></div>
+  <div class="fld"><label>키워드 주제 범위</label><div class="segs" id="segTheme"></div></div>
+  <div class="fld"><label>친구들한테 뿌리기</label>
+    <button class="btn" id="btnQR" style="width:100%">QR 코드 만들기</button>
+    <div class="qrbox hidden" id="qrBox"></div></div>
+  <div class="stat" id="statBox"></div>
+  <div style="display:flex;gap:8px;margin-top:16px">
+    <button class="btn go" id="btnSetX" style="flex:1">닫기</button>
+    <button class="btn" id="btnReset" style="flex:0 0 108px">기록 초기화</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="btn" id="btnClearCache" style="flex:1;height:44px;font-size:13px">받아둔 사진 지우기</button>
+  </div>
+</div></div>
+
+<script>
+const RAW = `
+airport|공항|place|airport|an|airports|in the|busy|the busy airport terminal|they are starting a long trip|travel to another country easily
+classroom|교실|place|classroom|a|classrooms|in the|bright|the desks in the classroom|the class has just started|study together with friends
+library|도서관|place|library|a|libraries|in the|quiet|the tall shelves in the library|this is a place for concentration|find any book we want
+museum|박물관|place|museum|a|museums|in the|calm|the works on the museum wall|they came here to learn something new|understand history better
+cafe|카페|place|cafe|a|cafes|in the|warm|the small tables in the cafe|people come here to rest|relax after a long day
+restaurant|식당|place|cafe|a|restaurants|in the|crowded|the full tables in the restaurant|the food here is popular|enjoy a meal with people we like
+supermarket|슈퍼마켓|place|store|a|supermarkets|in the|large|the long shelves in the supermarket|it is the busiest time of the day|buy everything in one place
+market|시장|place|store|a|markets|in the|lively|the boxes in the market|the sellers opened early this morning|meet the people who grow our food
+store|상점|place|store|a|stores|in the|neat|the goods in the store|this store just opened|choose what we really need
+shop|가게|place|store|a|shops|in the|small|the window of the little shop|the owner takes care of everything|support small local business
+kitchen|주방|place|kitchen|a|kitchens|in the|clean|the tools in the kitchen|someone is cooking dinner|make a meal for our family
+living room|거실|place|room|a|living rooms|in the|cozy|the sofa in the living room|the family spends evenings here|rest at home comfortably
+home|집|place|room|a|homes|at the|comfortable|the small things around the home|this family lives simply|make our home a better place
+house|집|place|street|a|houses|in front of the|old|the roof of the house|the family has lived here a long time|take care of the place we live in
+office|사무실|place|room|an|offices|in the|tidy|the desks in the office|the team is working on the same project|work together more easily
+gym|체육관|place|room|a|gyms|in the|open|the wide floor of the gym|people exercise here after school|build a healthy body
+street|거리|place|street|a|streets|on the|busy|the cars on the street|it is rush hour right now|move around the city safely
+road|도로|place|street|a|roads|on the|wide|the long road behind them|this town is growing fast|travel between towns easily
+city|도시|place|street|a|cities|in the|modern|the tall buildings in the city|many people live and work here|make city life easier
+park|공원|place|park|a|parks|in the|green|the wide grass in the park|the weather is perfect today|spend a weekend outside
+beach|해변|place|beach|a|beaches|on the|sunny|the clean sand on the beach|the sea is calm today|enjoy nature with our family
+coast|해안|place|beach|a|coasts|along the|windy|the long coast behind them|the wind never stops here|protect the sea near us
+forest|숲|place|forest|a|forests|in the|deep|the tall trees in the forest|no one has cut these trees|keep nature as it is
+river|강|place|park|a|rivers|near the|quiet|the water of the river|the town grew around this river|keep our water clean
+hill|언덕|place|field|a|hills|on the|open|the wide open hill|there is nothing to block the wind|use the power of nature
+garden|정원|place|field|a|gardens|in the|small|the small garden behind the house|this family grows their own food|spend time outside every day
+greenhouse|온실|place|lab|a|greenhouses|in the|warm|the plants inside the greenhouse|they can grow vegetables all year|grow food even in cold weather
+campsite|캠핑장|place|park|a|campsites|at the|peaceful|the tents at the campsite|the family is staying here for the night|get away from the noisy city
+factory|공장|place|warehouse|a|factories|in the|huge|the machines in the factory|this place runs almost all day|make things more efficiently
+warehouse|창고|place|warehouse|a|warehouses|in the|dark|the boxes in the warehouse|many orders came in today|keep goods safe until they are sent
+shelter|대피소|place|warehouse|a|shelters|at the|temporary|the beds in the shelter|these people had to leave their homes|help people who lost everything
+bus stop|버스 정류장|place|street|a|bus stops|at the|small|the people at the bus stop|the bus is late this morning|use public transport instead of cars
+crosswalk|횡단보도|place|street|a|crosswalks|at the|wide|the white lines of the crosswalk|the traffic light has just changed|cross the road safely
+ocean|바다|place|beach|an|oceans|in the|deep|the deep blue ocean|the water is warmer than before|protect life under the sea
+nature|자연|mod|green|-|-|adj|close to nature|the nature all around them|they wanted to leave the city for a day|remember how important nature is
+
+3D printer|3D 프린터|obj|printer3d|a|3D printers|ing|printing a small detailed model|the 3D printer on the desk|the students are making their own design|turn an idea into a real object
+robot|로봇|obj|robot|a|robots|ing|helping people with simple work|the robot standing next to the desk|it does the boring work for people|save time and effort
+robot dog|로봇 개|obj|robotdog|a|robot dogs|ing|walking slowly around the room|the robot dog near the old man|it is helping someone who lives alone|take care of people who need help
+drone|드론|obj|drone|a|drones|ing|flying quietly over the ground|the drone in the air|it is carrying something to a customer|deliver things much faster
+hologram|홀로그램|obj|hologram|a|holograms|ing|showing a 3D image in the air|the bright hologram above the table|they are studying with new technology|understand difficult ideas easily
+VR headset|VR 헤드셋|obj|vr|a|VR headsets|pp|placed carefully on the table|the VR headset on his head|he is walking around a virtual place|experience a place without going there
+smart mirror|스마트 거울|obj|mirror|a|smart mirrors|ing|showing today's weather and time|the smart mirror on the wall|she is checking her schedule before going out|start the day without wasting time
+smartwatch|스마트워치|obj|smartwatch|a|smartwatches|ing|checking her heart rate|the smartwatch on her wrist|she cares a lot about her health|take care of our health every day
+wearable|웨어러블 기기|obj|smartwatch|a|wearable devices|ing|collecting his exercise data|the wearable device on his arm|he is training with real numbers|exercise more safely
+face recognition|얼굴 인식|obj|screen|a|face recognition systems|ing|checking who is coming in|the face recognition screen at the door|the door only opens for people it knows|keep a building safe
+kiosk|키오스크|obj|kiosk|a|kiosks|ing|showing a simple menu|the kiosk near the entrance|the customer is ordering without waiting in line|order food quickly
+screen|화면|obj|screen|a|screens|ing|displaying today's schedule|the large screen on the wall|an important meeting is going on|share information with many people at once
+tablet|태블릿|obj|tablet|a|tablets|pp|placed flat on the table|the tablet in her hands|she is reading a digital textbook|study anywhere without heavy books
+laptop|노트북 컴퓨터|obj|laptop|a|laptops|adj|open and ready|the open laptops on the desk|they are working on the same project|share ideas quickly
+model|모형|obj|box|a|models|pp|printed in only a few hours|the small model on the table|they are testing their design first|check an idea before making the real thing
+desk|책상|obj|desk|a|desks|pp|arranged in a neat line|the tidy desks in the room|the class is about to begin|keep our space organized
+solar panel|태양광 패널|obj|solarpanel|a|solar panels|ing|generating clean energy|the solar panels on the hill|this town is trying to use clean energy|protect the environment
+wind turbine|풍력 발전기|obj|windturbine|a|wind turbines|ing|turning slowly in the wind|the wind turbines on the hill|the wind here is strong all year|make electricity without pollution
+plastic|플라스틱|obj|bottle|a|plastic bottles|pp|sorted into different bins|the plastic bottles in the box|someone washed them before throwing them away|use less plastic every day
+trash|쓰레기|obj|bin|-|-|pp|collected in one place|the trash beside the road|people here are cleaning the street together|keep our town clean
+bin|쓰레기통|obj|bin|a|bins|adj|almost full|the bins near the wall|many people use this place every day|separate our waste correctly
+tree|나무|obj|tree|a|trees|adj|tall and green|the tall trees around them|this area is well protected|keep the air clean
+plant|식물|obj|plant|a|plants|pp|planted in a straight line|the small plants in the soil|they planted them this morning|make the city greener
+sprout|새싹|obj|sprout|a|sprouts|ing|growing out of the soil|the small sprouts in the pot|someone takes care of them every day|watch how life grows
+soil|흙|obj|soil|-|-|adj|soft after the rain|the wet soil under the plants|it rained here last night|grow food in a healthy way
+electric bus|전기 버스|obj|bus|an|electric buses|ing|waiting for passengers|the electric bus at the stop|this city wants to make less pollution|move around the city cleanly
+bicycle|자전거|obj|bicycle|a|bicycles|pp|parked next to the wall|the bicycles beside the road|many people ride to school here|move without using fuel
+package|택배 상자|obj|package|a|packages|pp|piled up near the door|the packages on the ground|someone ordered many things online|receive what we need quickly
+polar bear|북극곰|obj|polarbear|a|polar bears|ing|standing on a small piece of ice|the polar bear on the ice|its home is melting away|think about climate change seriously
+ice|얼음|obj|ice|-|-|ing|slowly melting away|the thin ice around it|the temperature is rising every year|slow down climate change
+luggage|수하물|obj|luggage|-|-|adj|heavy and full|the heavy luggage next to them|they are going somewhere far away|get ready for a long trip
+bag|가방|obj|bag|a|bags|pp|packed with warm clothes|the bags on the floor|they are going to a cold place|carry only what we really need
+basket|바구니|obj|basket|a|baskets|adj|full of fresh food|the basket in her hand|she is cooking for her family tonight|buy food we will really eat
+tray|쟁반|obj|tray|a|trays|pp|stacked next to the machine|the trays near the counter|everyone has to put their things there|keep a place tidy
+jar|유리병|obj|jar|a|jars|pp|arranged neatly on the shelf|the glass jars on the shelf|this store sells food without plastic|shop without making waste
+container|용기|obj|box|a|containers|pp|filled with liquid soap|the containers on the shelf|customers bring their own bottles here|use the same container again and again
+clothes|옷|obj|clothes|-|clothes|pp|folded on the table|the clothes on the table|she is choosing something to wear|use our clothes longer
+cap|모자|obj|clothes|a|caps|pp|worn to block the sun|the cap on the boy's head|the sun is strong today|stay safe under the sun
+tent|텐트|obj|tent|a|tents|pp|set up next to the trees|the tent behind them|they will sleep here tonight|spend a night in nature
+mat|매트|obj|mat|a|mats|pp|spread out on the floor|the mats on the floor|the class is about to start|take care of our body
+umbrella|우산|obj|umbrella|an|umbrellas|adj|wide open|the umbrellas on the street|the rain started suddenly|stay dry on a rainy day
+guitar|기타|obj|guitar|a|guitars|pp|left next to the chair|the guitar beside him|he plays here every weekend|share music with other people
+dog|개|obj|dog|a|dogs|ing|running around happily|the dog next to them|this family walks here every evening|spend time with our pets
+basketball|농구|obj|ball|a|basketballs|ing|bouncing on the floor|the ball in his hands|the game has already started|stay healthy through sport
+painting|그림|obj|painting|a|paintings|pp|hung on the white wall|the paintings on the wall|these works were made by students|share what we feel through art
+hose|호스|obj|hose|a|hoses|ing|spraying water on the fire|the long hose on the ground|the fire is still burning|be ready before an accident happens
+shovel|삽|obj|shovel|a|shovels|adj|dirty with soil|the shovels on the ground|they have been working since morning|do hard work together
+net|그물|obj|net|a|nets|pp|hung across the court|the net in the middle|a match will start soon|play by the same rules
+fruit|과일|obj|fruit|-|-|pp|placed in a wooden box|the fresh fruit in the box|it arrived from the farm this morning|eat food that is grown near us
+vegetable|채소|obj|vegetable|a|vegetables|pp|washed and ready to cook|the vegetables on the table|she is making dinner for her family|eat healthy food every day
+coffee|커피|obj|cup|-|-|adj|hot and ready|the cups of coffee on the table|they have been talking for a while|take a break with a friend
+
+jog|조깅하다|act|run||-|ing|jogging along the path|his running shoes|he exercises here every morning|keep our body healthy
+yoga|요가|act|yoga||-|ing|doing yoga on the mat|her slow movements|she comes here after work|calm our mind
+stretch|스트레칭하다|act|stretch||-|ing|stretching her arms slowly|her straight back|she is warming up before exercise|prevent injuries
+sweat|땀을 흘리다|act|run||-|ing|sweating after a long run|the towel in his hand|he has been running for a long time|feel better after exercise
+play|놀다|act|throw||-|ing|playing with a ball|the children's smiles|school has just finished|enjoy time with friends
+throw|던지다|act|throw||-|ing|throwing the ball to his friend|the ball in the air|they play here after school|move our body outside
+read|읽다|act|read||-|ing|reading a thick book|the book in her hands|she likes this quiet place|learn something new every day
+learn|배우다|act|read||-|ing|learning something new|the notes in front of them|they have a test soon|keep learning for ourselves
+discuss|토론하다|act|point||-|ing|discussing the plan with a partner|their focused faces|they want to finish the project well|listen to other opinions
+sing|노래하다|act|wave||-|ing|singing in front of the class|the smiles around him|they practiced a lot for today|share our feelings with others
+paint|그리다|act|paint||-|ing|painting a large picture|the colors on her brush|she has been working on it for days|express ourselves freely
+cook|요리하다|act|cook||-|ing|cooking dinner for her family|the food on the table|the family will eat together soon|make a warm meal at home
+pay|결제하다|act|reach||-|ing|paying with her phone|the small screen in her hand|nobody carries cash here anymore|pay without waiting
+order|주문하다|act|point||-|ing|ordering food on the kiosk|his finger on the screen|the store has no waiter today|order exactly what we want
+serve|제공하다|act|carry||-|ing|serving drinks to the customers|the tray in his hands|this cafe is busy today|treat customers kindly
+choose|고르다|act|reach||-|ing|choosing what to buy|her hand on the shelf|she is comparing two products|choose things carefully
+try on|입어보다|act|reach||-|ing|trying on a jacket|the mirror in front of her|she is not sure about the size|find what really fits us
+refill|리필하다|act|reach||-|ing|refilling her own bottle|the bottle in her hand|she brings it every time|use less plastic
+recycle|재활용하다|act|reach||-|ing|recycling plastic bottles|the bins next to her|she cares about the environment|reduce waste in our daily life
+clean|청소하다|act|reach||-|ing|cleaning up the area|the tools around them|they are getting the place ready|keep our space comfortable
+grow|기르다|act|reach||-|ing|growing vegetables in the soil|the young plants in front of her|she has taken care of them for weeks|grow our own food
+generate|만들어내다|act|point||-|ing|generating electricity from the sun|the panels behind him|this place makes its own power|use energy without hurting nature
+print|출력하다|act|reach||-|ing|printing a part for his project|the machine next to him|he is making what he needs by himself|make things by ourselves
+program|프로그램하다|act|type||-|ing|programming the robot on his laptop|the code on the laptop screen|he is teaching the robot what to do|solve problems in a creative way
+set up|설치하다|act|lift||-|ing|setting up the new machine|the tools on the floor|they are building something together|learn by doing it ourselves
+control|제어하다|act|point||-|ing|controlling the drone with a remote|the remote in his hand|he has practiced this many times|use new technology safely
+board|탑승하다|act|walk||-|ing|boarding the plane|the line in front of the gate|their flight is ready|start a trip without stress
+travel|여행하다|act|carry||-|ing|travelling with her family|the suitcases beside them|they saved money for this trip|spend time with family
+wait|기다리다|act|sit||-|ing|waiting quietly for the announcement|the empty seats around them|they arrived very early|use waiting time well
+commute|통근하다|act|walk||-|ing|commuting to work|the crowd behind him|it is early in the morning|get to work without a car
+ride|타다|act|bike||-|ing|riding a bicycle to school|the helmet on her head|she does this every morning|move around without pollution
+guide|안내하다|act|point||-|ing|guiding a group of visitors|her hand pointing the way|she works here every day|help people find their way
+help|돕다|act|reach||-|ing|helping an old woman with her bag|his open hand|he did not wait to be asked|care about people around us
+lift|들어 올리다|act|lift||-|ing|lifting a heavy box|his bent knees|the box is heavier than it looks|work safely
+pick up|줍다|act|reach||-|ing|picking up trash from the ground|the bag in his hand|he came here to help|make our town cleaner
+deliver|배달하다|act|carry||-|ing|delivering a package|the box in his arms|he has many stops left today|receive things at our door
+relax|휴식을 취하다|act|sit||-|ing|relaxing under a tree|his closed eyes|he has finished his work for today|rest without any screen
+appreciate|감상하다|act|stand||-|ing|appreciating a large painting|his still position|the work moved him|enjoy art slowly
+smile|미소 짓다|act|wave||-|ing|smiling brightly at the camera|their bright faces|this day means a lot to them|enjoy small moments
+melt|녹다|act|stand||-|ing|watching the ice melt|the melting ice around it|the temperature here is rising|slow down climate change
+submerge|물에 잠기다|act|stand||-|pp|submerged up to his knees in water|the water on the road|the river came into the town|prepare for heavy rain
+burn|불타다|mod|fire|-|-|ing|burning near the road|the burning trees near the road|the fire started only minutes ago|stop a fire before it spreads
+wear|착용하다|act|stand||-|ing|wearing a safety helmet|the helmet on his head|the work here can be dangerous|protect ourselves at work
+
+customer|고객|person|reach|a|customers|ing|choosing something to buy|the customers in front of the shelf|the store is busy right now|serve people kindly
+cashier|계산원|person|stand|a|cashiers|ing|helping a customer|the counter in front of her|she has worked here for years|thank the people who serve us
+passenger|승객|person|carry|a|passengers|ing|waiting for their flight|the passengers near the gate|the plane will leave soon|travel comfortably
+firefighter|소방관|person|spray|a|firefighters|ing|putting out the fire|the firefighters near the smoke|they arrived only a few minutes ago|thank the people who protect us
+volunteer|자원봉사자|person|carry|a|volunteers|ing|picking up trash|the volunteers along the road|they came here in their free time|help our neighbors without being asked
+colleague|동료|person|type|a|colleagues|ing|working on the same project|the laptops in front of them|the deadline is close|work as one team
+neighbor|이웃|person|wave|a|neighbors|ing|talking in front of the house|the open door behind them|they have known each other for years|know the people who live near us
+doctor|의사|person|stand|a|doctors|ing|explaining the result|the screen beside her|the patient looks relieved|take care of our health early
+diver|다이버|person|stand|a|divers|ing|getting ready to go under the water|the equipment on his back|he will study the sea today|learn about life under the sea
+crowd|군중|person|stand|a|crowd of people|ing|moving in the same direction|the crowd on the street|it is the busiest hour of the day|design a city for people
+graduate|졸업생|person|wave|a|graduates|ing|taking pictures with friends|their happy faces|they finished school today|remember the people we studied with
+elderly|어르신|person|stand|an|elderly people|ing|walking slowly with a stick|the elderly man near the bench|he comes to this park every day|make our town easy for everyone
+
+eco-friendly|친환경적인|mod|green|-|-|adj|eco-friendly|the eco-friendly building behind them|this place was built to save energy|protect the environment
+green|친환경적인|mod|green|-|-|adj|green|the green roof of the building|the city is trying to be greener|make our city healthier
+energy|에너지|mod|energy|-|-|adj|full of energy|the energy this place makes|it does not need much power from outside|use energy in a smarter way
+AI|인공지능|mod|ai|-|-|adj|controlled by AI|the AI system next to them|the machine is working almost by itself|make daily life more convenient
+virtual|가상의|mod|vr|-|-|adj|virtual|the virtual world on the screen|he is standing in a place that is not real|learn by experiencing it
+self-driving|자율주행의|mod|selfdriving|-|-|adj|self-driving|the self-driving bus on the road|nobody has to hold the wheel|make driving safer for everyone
+heavy rain|폭우|mod|rain|-|-|ing|falling without stopping|the heavy rain in the air|the sky turned dark very fast|be ready for strange weather
+rain|비|mod|rain|-|-|ing|falling on the street|the rain falling on the street|it started only a few minutes ago|check the weather before we go out
+flood|홍수|mod|flood|-|-|adj|under water|the flood water covering the road|the river rose during the night|prepare our town for heavy rain
+forest fire|산불|mod|fire|-|-|ing|spreading toward the trees|the forest fire behind the trees|it is not under control yet|protect the forest from fire
+smoke|연기|mod|smoke|-|-|ing|rising into the sky|the thick smoke above the trees|something is burning nearby|act fast when we see smoke
+temperature|온도|mod|temp|-|-|adj|higher than usual|the rising temperature in this area|the ice is melting faster every year|watch how our planet is changing
+heavy|무거운|mod|heavy|-|-|adj|heavy|the heavy boxes on the floor|they need help to move them|help each other with hard work
+dirty|더러운|mod|dirty|-|-|adj|dirty|the dirty ground around them|nobody has cleaned here for a while|take care of shared places
+dry|건조한|mod|dry|-|-|adj|dry|the dry ground under the trees|it has not rained for weeks|save water when we can
+happy|행복한|mod|happy|-|-|adj|happy|their happy faces|this moment means a lot to them|enjoy the day we are living
+together|함께|mod|together|-|-|adj|standing close together|the people standing together|they did not want to be apart|do things with the people we love
+high|높은|mod|high|-|-|adj|high above the ground|the high building behind them|this area was built recently|see our city from a new angle
+`;
+
+const THEMES = [
+  {id:"tech",  ko:"미래 기술",   back:"lab",
+   pool:["office","classroom","3D printer","robot","robot dog","drone","hologram","VR headset","smart mirror","smartwatch","wearable","face recognition","kiosk","screen","tablet","laptop","model","desk","AI","virtual","print","program","set up","control","colleague","discuss"]},
+  {id:"eco",   ko:"환경·에너지", back:"field",
+   pool:["hill","garden","greenhouse","park","solar panel","wind turbine","plastic","trash","bin","tree","plant","sprout","soil","electric bus","package","jar","container","recycle","grow","generate","refill","pick up","clean","volunteer","eco-friendly","green","energy","dry"]},
+  {id:"travel",ko:"여행·공항",   back:"airport",
+   pool:["airport","luggage","bag","tray","cap","clothes","passenger","crowd","elderly","board","travel","wait","commute","guide","help","smile","together","happy","screen","kiosk"]},
+  {id:"city",  ko:"도시·교통",   back:"street",
+   pool:["street","road","city","crosswalk","bus stop","house","electric bus","bicycle","drone","package","bin","tree","kiosk","screen","commute","ride","deliver","help","pick up","crowd","neighbor","elderly","self-driving","green","high","rain"]},
+  {id:"shop",  ko:"일상·가게",   back:"store",
+   pool:["supermarket","market","store","shop","cafe","restaurant","kitchen","customer","cashier","basket","jar","container","tray","clothes","fruit","vegetable","coffee","bag","kiosk","pay","order","serve","choose","try on","refill","cook","smile"]},
+  {id:"school",ko:"학교·도서관", back:"classroom",
+   pool:["classroom","library","museum","office","desk","laptop","tablet","screen","painting","guitar","mat","read","learn","discuss","sing","paint","appreciate","program","colleague","graduate","together","happy"]},
+  {id:"nature",ko:"자연·야외",   back:"park",
+   pool:["park","beach","forest","river","coast","campsite","hill","ocean","tree","tent","mat","bicycle","dog","basketball","net","umbrella","plant","jog","yoga","stretch","sweat","play","throw","relax","ride","nature","happy","together"]},
+  {id:"safety",ko:"재난·안전",   back:"forest",
+   pool:["forest","street","shelter","warehouse","house","firefighter","volunteer","hose","shovel","polar bear","ice","package","bin","umbrella","help","lift","wear","melt","submerge","burn","forest fire","smoke","flood","heavy rain","rain","temperature","heavy"]}
+];
+/* ---------- 단어 파싱 ---------- */
+const WORDS={};
+RAW.trim().split("\n").forEach(l=>{
+  l=l.trim(); if(!l) return; const f=l.split("|"); if(f.length<11) return;
+  const w={en:f[0],ko:f[1],role:f[2],icon:f[3],art:f[4],plural:f[5],kind:f[6],state:f[7],
+           clue:f[8],guess:f[9],benefit:f[10]};
+  w.mass=(w.plural==="-"||w.plural==="");
+  WORDS[w.en]=w;
+});
+const THEMEBY={}; THEMES.forEach(t=>THEMEBY[t.id]=t);
+
+let RNG=Math.random;
+function seedRng(s){let t=s>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- 3단계 모범답안 ---------- */
+const BIG=new Set(["3D printer","robot","kiosk","screen","face recognition","smart mirror","hologram","electric bus"]);
+const SOLO=new Set(["smartwatch","wearable","robot dog","polar bear","basketball","guitar","tent","hose",
+ "net","basket","cap","VR headset","drone","dog","shovel"]);
+const SINGNAME={"wearable":"wearable device","face recognition":"face recognition system","AI":"AI system",
+ "elderly":"elderly person","crowd":"crowd of people","virtual":"virtual world"};
+const disp=o=>SINGNAME[o.en]||o.en;
+const DEFPLACE={tech:{en:"classroom",art:"a",kind:"in the"},eco:{en:"open field",art:"an",kind:"in the"},
+ travel:{en:"airport",art:"an",kind:"in the"},city:{en:"street",art:"a",kind:"on the"},
+ shop:{en:"store",art:"a",kind:"in the"},school:{en:"classroom",art:"a",kind:"in the"},
+ nature:{en:"park",art:"a",kind:"in the"},safety:{en:"forest",art:"a",kind:"in the"}};
+const BGPROP={tech:"desk",eco:"tree",travel:"bag",city:"tree",shop:"basket",school:"desk",nature:"tree",safety:"bin"};
+const KINDKO={ing:"기계·시스템이 작동 중일 때는 They are + V-ing",
+ pp:"사람이 놓거나 정리해 둔 상태는 They are + p.p.",
+ adj:"동작 없이 외관·준비 상태만 말할 때는 They are + 형용사"};
+
+function nounPhrase(o,first){
+  const n=disp(o);
+  if(o.mass&&o.art==="-") return {t:n,pl:false};
+  if(o.art==="-") return {t:n,pl:true};
+  if(BIG.has(o.en)) return {t:"a "+(first?"large ":"")+n,pl:false};
+  if(SOLO.has(o.en)) return {t:(/^[aeiou]/i.test(n)?"an ":"a ")+n,pl:false};
+  return {t:(first?"many ":"some ")+o.plural,pl:true};
+}
+function buildAnswer(theme,words,seed,placeOv,fillOv){
+  RNG=seedRng((seed+7)>>>0);
+  const place=words.find(w=>w.role==="place")||placeOv||DEFPLACE[theme.id];
+  const prep=(place.kind||"in the").replace(/ the$/,"");
+  const pN=place.en;
+  let objs=words.filter(w=>w.role==="obj")
+    .concat(words.filter(w=>w.role==="place"&&w!==place));
+  const acts=words.filter(w=>w.role==="act"), pers=words.filter(w=>w.role==="person"),
+        mods=words.filter(w=>w.role==="mod");
+  const S1=[],S2=[],S3=[];
+  const subject = pers.length ? (pers[0].art||"a")+" "+disp(pers[0]) : "two people";
+
+  if(!pers.length&&!acts.length&&objs.length>=2){
+    const b0=objs[0]; objs=objs.slice(1);
+    S1.push({en:`This picture shows ${nounPhrase(b0,true).t} ${prep} ${place.art} ${pN}.`,
+      fm:"공식 2 · This picture shows a large [사물] in a [장소]",
+      ko:"도입부는 딱 한 문장. 사물이 주인공인 사진이면 사물 → 장소 순으로."});
+  }else if(RNG()<0.35){
+    S1.push({en:`In this photo, I can see ${subject} ${prep} ${place.art} ${pN}.`,
+      fm:"공식 3 · In this photo, I can see [대상] at a [장소]",
+      ko:"도입부는 딱 한 문장. 누가·어디에 있는지만 먼저 정리해."});
+  }else{
+    S1.push({en:`This picture shows ${subject} ${prep} ${place.art} ${pN}.`,
+      fm:"공식 1 · This picture shows [사람] in a [장소]",
+      ko:"도입부는 딱 한 문장. 누가·어디에 있는지만 먼저 정리해."});
+  }
+
+  const actKo="사진 속 인물이 지금 하는 동작이니까 반드시 현재진행형(be + -ing). points 라고 하면 감점.";
+  if(acts.length>=2)
+    S2.push({en:`One person is ${acts[0].state}, and another is ${acts[1].state}.`,
+      fm:"인물 행동 · One person is [V-ing], and another is [V-ing]",ko:actKo});
+  else if(acts.length===1&&pers.length)
+    S2.push({en:`The ${disp(pers[0])} is ${acts[0].state}, and another person is watching.`,
+      fm:"인물 행동 · [사람] is [V-ing]",ko:actKo});
+  else if(acts.length===1)
+    S2.push({en:`One person is ${acts[0].state}, and another is standing right next to ${RNG()<0.5?"him":"her"}.`,
+      fm:"인물 행동 · One person is [V-ing], and another is [V-ing]",ko:actKo});
+  else if(pers.length)
+    S2.push({en:`${cap(pers[0].art||"a")} ${disp(pers[0])} is ${pers[0].state}, and another person is standing nearby.`,
+      fm:"인물 행동 · [사람] is [V-ing]",ko:actKo});
+
+  let list=objs.slice(0,3);
+  if(!list.length){const bg=fillOv||WORDS[BGPROP[theme.id]]; if(bg) list=[bg];}
+  if(list.length){
+    // 복수형을 앞에 두어 There are ~ 수 일치가 깔끔해지도록
+    list=list.map(o=>({o:o,p:nounPhrase(o,false)}))
+             .sort((a,b)=>(b.p.pl?1:0)-(a.p.pl?1:0)).map(x=>x.o);
+    const ph=list.map((o,i)=>nounPhrase(o,i===0));
+    const nm=ph.map(x=>x.t);
+    const joined=nm.length===1?nm[0]:nm.slice(0,-1).join(", ")+" and "+nm[nm.length-1];
+    S2.push({en:`There ${(ph.length>1||ph[0].pl)?"are":"is"} ${joined} ${prep} the ${pN}.`,
+      fm:"사물·배경 · There is/are [사물] + 위치 전치사",
+      ko:"단·복수 be동사 일치가 감점 1순위. on, in, near 처럼 위치를 꼭 붙여."});
+    const lead=list[0],lp=ph[0];
+    const subj=list.length>1
+      ? "The "+((lp.pl&&lead.plural!=="-")?lead.plural:disp(lead))+" "+(lp.pl?"are":"is")
+      : (lp.pl?"They are":"It is");
+    S2.push({en:`${subj} ${lead.state}.`,
+      fm:"상태·동작 · "+(lead.kind==="ing"?"They are + V-ing":lead.kind==="pp"?"They are + p.p.":"They are + 형용사"),
+      ko:KINDKO[lead.kind]||KINDKO.adj});
+    if(S2.length<3&&list.length>1){
+      const nx=list[1],np=ph[1];
+      S2.push({en:`The ${(np.pl&&nx.plural!=="-")?nx.plural:disp(nx)} ${np.pl?"are":"is"} also ${nx.state}.`,
+        fm:"상태·동작 · "+(nx.kind==="ing"?"They are + V-ing":nx.kind==="pp"?"They are + p.p.":"They are + 형용사"),
+        ko:KINDKO[nx.kind]||KINDKO.adj});
+    }
+  }
+
+  const order=[...mods,...objs,...acts,...pers,(place.role?place:null)].filter(Boolean);
+  const f1=order[0];
+  if(f1) S3.push({en:`Looking at ${f1.clue}, I can guess that ${f1.guess}.`,
+    fm:"추론 · Looking at [단서], I can guess that ~",
+    ko:"사진에 보이는 단서 하나를 집어서, 안 보이는 상황을 추측해."});
+  const rest=order.filter(w=>w!==f1&&w.benefit);
+  const op=(rest.length&&RNG()<0.7)?rest[Math.floor(RNG()*rest.length)]:(f1&&f1.benefit?f1:(rest[0]||f1));
+  if(op){
+    if(op.role==="obj"&&RNG()<0.3)
+      S3.push({en:`I believe that ${op.mass?"":"the "}${disp(op)} in this photo is important for our daily life.`,
+        fm:"의견 · I believe (that) ~ is important for ~",ko:"가치 판단으로 끝내야 결론부 점수가 안 깎여."});
+    else
+      S3.push({en:`I think this is a great way to ${op.benefit}.`,
+        fm:"의견 · I think this is a great way to ~",ko:"가치 판단으로 끝내야 결론부 점수가 안 깎여."});
+  }
+  return {s1:S1,s2:S2,s3:S3,all:[...S1,...S2,...S3]};
+}
+
+/* ---------- 키워드 하이라이트 ---------- */
+function stem(w){const f=w.toLowerCase().split(" ")[0].replace(/[^a-z0-9-]/g,"");
+  return f.length<4?f:f.replace(/(e|y)$/,"");}
+function kwRegex(w){const q=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const st=stem(w);
+  return st.length<3?new RegExp("\\b("+q(w)+"s?)\\b","gi")
+                   :new RegExp("\\b("+q(w)+"s?|"+q(st)+"[a-z]{0,4})\\b","gi");}
+const MK1=String.fromCharCode(1), MK2=String.fromCharCode(2);
+function escHtml(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function markUp(t,words){
+  let o=t;
+  words.forEach(w=>{o=o.replace(kwRegex(w.en),m=>MK1+m+MK2);});
+  return escHtml(o).split(MK1).join("<mark>").split(MK2).join("</mark>");
+}
+function usedIn(t,w){return kwRegex(w).test(t);}
+
+
+/* ---------- 이미지 프롬프트용 표현 ----------
+   원칙 1: 키워드 단어가 프롬프트 안에 반드시 그대로 들어간다
+   원칙 2: 오해되는 단어만 최소한으로 보충한다 (tablet=알약, model=패션모델 방지)
+   원칙 3: 짧게 — 요소가 많을수록 모델이 버린다                                */
+const VIS={
+"3D printer":"a 3D printer","robot":"a robot","robot dog":"a robot dog",
+"drone":"a drone flying","hologram":"a glowing hologram","VR headset":"a VR headset on a head",
+"smart mirror":"a smart mirror on the wall","smartwatch":"a smartwatch on a wrist",
+"wearable":"a wearable fitness band","face recognition":"a face recognition screen",
+"kiosk":"a touch screen kiosk","screen":"a big screen on the wall",
+"tablet":"a tablet computer","laptop":"open laptops","model":"a small 3D printed model",
+"desk":"school desks","solar panel":"solar panels","wind turbine":"wind turbines",
+"plastic":"plastic bottles","trash":"trash bags","bin":"recycling bins",
+"tree":"trees","plant":"potted plants","sprout":"green sprouts","soil":"dark soil",
+"electric bus":"an electric bus","bicycle":"bicycles","package":"cardboard packages",
+"polar bear":"a polar bear","ice":"ice","luggage":"luggage suitcases","bag":"bags",
+"basket":"a basket of food","tray":"trays","jar":"glass jars","container":"refill containers",
+"clothes":"clothes","cap":"a baseball cap","tent":"a tent","mat":"a yoga mat",
+"umbrella":"umbrellas","guitar":"a guitar","dog":"a dog","basketball":"a basketball",
+"painting":"paintings on the wall","hose":"a fire hose","shovel":"a shovel",
+"net":"a sports net","fruit":"fruit","vegetable":"vegetables","coffee":"coffee cups",
+"customer":"a customer","cashier":"a cashier","passenger":"passengers",
+"firefighter":"a firefighter","volunteer":"volunteers","colleague":"colleagues at a desk",
+"neighbor":"neighbors talking","doctor":"a doctor","diver":"a diver","crowd":"a crowd",
+"graduate":"graduates in gowns","elderly":"an elderly man",
+"jog":"a person jogging","yoga":"a person doing yoga","stretch":"a person stretching",
+"play":"children playing","throw":"a boy throwing a ball","read":"a person reading a book",
+"discuss":"two people discussing","sing":"a person singing","paint":"a person painting",
+"cook":"a person cooking","pay":"a person paying with a phone","order":"a person ordering at a screen",
+"serve":"a waiter serving drinks","choose":"a person choosing from a shelf",
+"try on":"a person trying on a jacket","refill":"a person refilling a bottle",
+"recycle":"a person recycling bottles","clean":"a person cleaning",
+"grow":"a person growing plants","print":"a person printing a part",
+"program":"a person programming on a laptop","board":"passengers boarding a plane",
+"travel":"a family travelling with suitcases","wait":"people waiting on seats",
+"ride":"a person riding a bicycle","help":"a person helping an elderly woman",
+"lift":"a worker lifting a box","pick up":"a person picking up trash",
+"deliver":"a courier delivering a package","relax":"a person relaxing under a tree",
+"smile":"people smiling","melt":"melting ice","submerge":"a submerged street, water knee deep",
+"wear":"a worker wearing a helmet","set up":"two people setting up a machine",
+"control":"a person controlling a drone with a remote","guide":"a guide pointing the way",
+"sweat":"a runner sweating","learn":"students learning at desks",
+"appreciate":"a visitor appreciating a painting","commute":"commuters walking to work",
+"generate":"solar panels generating power",
+"rain":"rain falling","heavy rain":"heavy rain pouring","flood":"a flooded street",
+"forest fire":"a forest fire","smoke":"smoke rising","burn":"burning trees",
+"dirty":"dirty ground","dry":"dry cracked ground","happy":"happy smiling faces",
+"together":"people close together","high":"a tall high building","heavy":"heavy boxes",
+"temperature":"a hot day, high temperature","nature":"green nature","eco-friendly":"an eco-friendly green building",
+"green":"green plants everywhere","energy":"clean energy solar panels",
+"AI":"an AI speaker with a glowing ring","virtual":"a virtual reality headset",
+"self-driving":"a self-driving bus, empty driver seat","crosswalk":"a zebra crosswalk","house":"a house","street":"a street","road":"a road"
+};
+const PLACEVIS={airport:"an airport terminal",classroom:"a classroom",library:"a library",
+ museum:"a museum",cafe:"a cafe",restaurant:"a restaurant",supermarket:"a supermarket",
+ market:"an open market",store:"a store",shop:"a shop",kitchen:"a kitchen",
+ "living room":"a living room",home:"a home",house:"a house",office:"an office",gym:"a gym",
+ street:"a city street",road:"a road",city:"a city",park:"a park",beach:"a beach",coast:"a coast",
+ forest:"a forest",river:"a riverside",hill:"a hill",garden:"a garden",
+ greenhouse:"a greenhouse",campsite:"a campsite",factory:"a factory",warehouse:"a warehouse",
+ shelter:"a shelter","bus stop":"a bus stop",crosswalk:"a crosswalk",ocean:"the ocean",
+ "open field":"an open field"};
+/* 그림으로 확실히 드러나는 정도 — 높을수록 앞에 배치하고, 낮은 건 한 라운드에 하나까지만 */
+const WEAK=new Set(["learn","appreciate","commute","generate","set up","control","guide","sweat",
+ "eco-friendly","green","energy","AI","virtual","self-driving","temperature","heavy","nature",
+ "high","dry","together","happy","choose","serve","wait"]);
+const rank=w=>(w.role==="obj"?0:w.role==="person"?1:w.role==="act"?2:3)+(WEAK.has(w.en)?10:0);
+function visOf(w){
+  if(VIS[w.en]) return VIS[w.en];
+  if(w.role==="obj") return w.mass?w.en:(w.plural!=="-"?w.plural:w.en);
+  if(w.role==="person") return (w.art||"a")+" "+w.en;
+  if(w.role==="act") return "a person "+w.state;
+  return w.en;
+}
+
+/* ---------- 화면에서 차지하는 크기 — 작은 건 앞(전경)에 배치해야 안 사라진다 ---------- */
+const SMALLK=new Set(["smartwatch","wearable","cap","jar","container","tray","coffee","fruit",
+ "vegetable","basket","bag","mat","net","shovel","hose","guitar","tablet","model","VR headset",
+ "plastic","sprout","soil","clothes","umbrella","basketball","package","luggage","laptop","trash"]);
+const LARGEK=new Set(["tree","electric bus","solar panel","wind turbine","robot","3D printer",
+ "face recognition","crowd","screen","kiosk","tent","polar bear","hologram","smart mirror"]);
+const szOf=w=>SMALLK.has(w.en)?0:(LARGEK.has(w.en)?2:(w.role==="mod"?2:1));
+
+/* ---------- 실제로 있을 법한 장면 35개 — 키워드는 이 안에서만 뽑는다 ---------- */
+const SCENES=[
+{id:"airport-dep",desc:"a busy airport departure hall",ko:"공항 출국장",theme:"travel",place:"airport",
+ pool:["luggage","bag","passenger","board","wait","screen","crowd","travel","cap","together"]},
+{id:"airport-sec",desc:"an airport security checkpoint",ko:"공항 보안검색",theme:"travel",place:"airport",
+ pool:["tray","bag","screen","passenger","face recognition","wait","luggage"]},
+{id:"street-clean",desc:"a neighborhood street cleanup",ko:"거리 청소 봉사",theme:"eco",place:"street",
+ pool:["trash","bin","plastic","recycle","pick up","volunteer","bag","dirty","together","clean"]},
+{id:"solar-hill",desc:"a hillside solar farm",ko:"태양광 언덕",theme:"eco",place:"hill",
+ pool:["solar panel","wind turbine","generate","energy","green","tree","nature"]},
+{id:"maker-class",desc:"a makerspace class in a school classroom",ko:"3D 프린팅 수업",theme:"tech",place:"classroom",
+ pool:["3D printer","model","print","laptop","program","desk","colleague","discuss"]},
+{id:"kiosk-cafe",desc:"a self-service cafe counter",ko:"무인 카페",theme:"shop",place:"cafe",
+ pool:["kiosk","order","pay","coffee","tray","customer","screen","choose"]},
+{id:"park-fit",desc:"a city park on a sunny morning",ko:"공원 운동",theme:"nature",place:"park",
+ pool:["jog","yoga","mat","tree","dog","bicycle","stretch","happy","sweat","relax"]},
+{id:"forest-fire",desc:"firefighters at a forest fire",ko:"산불 현장",theme:"safety",place:"forest",
+ pool:["forest fire","smoke","firefighter","hose","burn","help","tree","wear"]},
+{id:"market-shop",desc:"a supermarket aisle",ko:"마트 장보기",theme:"shop",place:"supermarket",
+ pool:["basket","customer","cashier","pay","fruit","vegetable","choose","bag"]},
+{id:"library",desc:"a quiet library study area",ko:"도서관 공부",theme:"school",place:"library",
+ pool:["read","laptop","tablet","desk","learn","discuss","together","colleague"]},
+{id:"flood",desc:"a flooded neighborhood street",ko:"침수된 거리",theme:"safety",place:"street",
+ pool:["flood","heavy rain","umbrella","submerge","help","volunteer","rain"]},
+{id:"arctic",desc:"melting sea ice in the arctic ocean",ko:"녹는 빙하",theme:"safety",place:"ocean",
+ pool:["polar bear","melt","ice","temperature","nature"]},
+{id:"smart-home",desc:"a smart home living room in the morning",ko:"스마트홈 아침",theme:"tech",place:"living room",
+ pool:["smart mirror","smartwatch","AI","screen","wearable","robot dog"]},
+{id:"bus-stop",desc:"a city bus stop",ko:"전기버스 정류장",theme:"city",place:"bus stop",
+ pool:["electric bus","wait","passenger","crowd","screen","commute","self-driving","elderly"]},
+{id:"school-garden",desc:"a school vegetable garden",ko:"학교 텃밭",theme:"eco",place:"garden",
+ pool:["plant","sprout","soil","grow","shovel","vegetable","tree","dirty"]},
+{id:"greenhouse",desc:"inside a plant greenhouse",ko:"온실 재배",theme:"eco",place:"greenhouse",
+ pool:["plant","sprout","grow","soil","vegetable","green","energy"]},
+{id:"drone-deliv",desc:"a drone delivery on a city street",ko:"드론 배달",theme:"city",place:"street",
+ pool:["drone","package","deliver","control","house","bicycle"]},
+{id:"museum",desc:"an art museum gallery",ko:"미술관 관람",theme:"school",place:"museum",
+ pool:["painting","appreciate","crowd","guide","together"]},
+{id:"camping",desc:"a campsite in the evening",ko:"캠핑장 저녁",theme:"nature",place:"campsite",
+ pool:["tent","mat","dog","tree","relax","together","cook","happy"]},
+{id:"beach-clean",desc:"a beach cleanup",ko:"해변 정화활동",theme:"eco",place:"beach",
+ pool:["trash","bin","pick up","volunteer","bag","plastic","dirty","together"]},
+{id:"vr-class",desc:"a classroom VR lesson",ko:"VR 수업",theme:"tech",place:"classroom",
+ pool:["VR headset","screen","laptop","learn","hologram","desk"]},
+{id:"robot-care",desc:"a care robot helping an older person in a living room",ko:"로봇 돌봄",theme:"tech",place:"living room",
+ pool:["robot","robot dog","elderly","help","AI","screen"]},
+{id:"clothes-shop",desc:"a clothing shop",ko:"옷가게",theme:"shop",place:"shop",
+ pool:["clothes","try on","customer","pay","choose","cap","bag"]},
+{id:"zero-waste",desc:"a zero waste refill store",ko:"무포장 가게",theme:"eco",place:"store",
+ pool:["jar","container","refill","plastic","bag","customer","choose"]},
+{id:"gym-ball",desc:"a school gym basketball game",ko:"체육관 농구",theme:"nature",place:"gym",
+ pool:["basketball","throw","play","net","together","happy","sweat","mat"]},
+{id:"warehouse",desc:"a logistics warehouse",ko:"물류창고",theme:"city",place:"warehouse",
+ pool:["package","lift","heavy","wear","deliver","robot","bin"]},
+{id:"bike-commute",desc:"students biking to school on a road",ko:"자전거 통학",theme:"city",place:"road",
+ pool:["bicycle","ride","commute","crosswalk","cap","tree","help"]},
+{id:"music-class",desc:"a music class in a school classroom",ko:"음악 시간",theme:"school",place:"classroom",
+ pool:["guitar","sing","play","together","happy","crowd"]},
+{id:"kitchen",desc:"a home kitchen at dinner time",ko:"저녁 요리",theme:"shop",place:"kitchen",
+ pool:["cook","vegetable","fruit","serve","tray","clean"]},
+{id:"graduation",desc:"a graduation day in the school park",ko:"졸업식",theme:"school",place:"park",
+ pool:["graduate","smile","happy","together","crowd"]},
+{id:"restaurant",desc:"a busy restaurant",ko:"식당 서빙",theme:"shop",place:"restaurant",
+ pool:["serve","tray","customer","coffee","order","kiosk","smile"]},
+{id:"river-walk",desc:"a riverside walking path",ko:"강변 산책",theme:"nature",place:"river",
+ pool:["dog","bicycle","tree","relax","together","nature","umbrella"]},
+{id:"office",desc:"an office team meeting",ko:"사무실 회의",theme:"tech",place:"office",
+ pool:["screen","laptop","colleague","discuss","tablet","desk","together"]},
+{id:"shelter",desc:"an emergency shelter",ko:"대피소",theme:"safety",place:"shelter",
+ pool:["volunteer","help","package","elderly","together","bag","heavy"]},
+{id:"forest-walk",desc:"a forest trail walk",ko:"숲 산책",theme:"nature",place:"forest",
+ pool:["tree","nature","dog","relax","together","green"]}
+];
+
+/* ============================================================
+   저장소 — 내 사진 + 생성된 AI 사진 캐시 (브라우저 안에만)
+   ============================================================ */
+const IDB={db:null,ok:false,
+  open(){return new Promise(res=>{try{
+    const r=indexedDB.open("stalk-photos",2);
+    r.onupgradeneeded=()=>{const d=r.result;
+      if(!d.objectStoreNames.contains("p"))d.createObjectStore("p",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("img"))d.createObjectStore("img");};
+    r.onsuccess=()=>{IDB.db=r.result;IDB.ok=true;res(true);};
+    r.onerror=()=>res(false); r.onblocked=()=>res(false);
+  }catch(e){res(false);}});},
+  tx(store,mode){return IDB.db.transaction(store,mode).objectStore(store);},
+  all(){return new Promise(res=>{if(!IDB.ok)return res([]);try{const q=IDB.tx("p","readonly").getAll();
+    q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}});},
+  put(rec){return new Promise(res=>{if(!IDB.ok)return res(false);try{const q=IDB.tx("p","readwrite").put(rec);
+    q.onsuccess=()=>res(true);q.onerror=()=>res(false);}catch(e){res(false);}});},
+  del(id){return new Promise(res=>{if(!IDB.ok)return res(false);try{const q=IDB.tx("p","readwrite").delete(id);
+    q.onsuccess=()=>res(true);q.onerror=()=>res(false);}catch(e){res(false);}});},
+  imgGet(k){return new Promise(res=>{if(!IDB.ok)return res(null);try{const q=IDB.tx("img","readonly").get(k);
+    q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);}catch(e){res(null);}});},
+  imgPut(k,b){return new Promise(res=>{if(!IDB.ok)return res(false);try{const q=IDB.tx("img","readwrite").put(b,k);
+    q.onsuccess=()=>res(true);q.onerror=()=>res(false);}catch(e){res(false);}});},
+  imgKeys(){return new Promise(res=>{if(!IDB.ok)return res([]);try{const q=IDB.tx("img","readonly").getAllKeys();
+    q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}});},
+  imgClear(){return new Promise(res=>{if(!IDB.ok)return res(false);try{const q=IDB.tx("img","readwrite").clear();
+    q.onsuccess=()=>res(true);q.onerror=()=>res(false);}catch(e){res(false);}});}
+};
+let PHOTOS=[];
+function shrink(file,max){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const s=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*s)); c.height=Math.max(1,Math.round(img.height*s));
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      c.toBlob(b=>{URL.revokeObjectURL(url);res(b||file);},"image/jpeg",0.82);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("bad image"));};
+    img.src=url;
+  });
+}
+const urlOf=p=>{if(!p.url)p.url=URL.createObjectURL(p.blob);return p.url;};
+/* 자체 QR 인코더 — byte 모드, 오류정정 M, 버전 1~6 (URL 106바이트까지) */
+function qrMake(text){
+  const D=[];
+  for(const ch of text){let c=ch.codePointAt(0);
+    if(c<0x80)D.push(c);
+    else if(c<0x800)D.push(0xC0|c>>6,0x80|c&63);
+    else if(c<0x10000)D.push(0xE0|c>>12,0x80|(c>>6&63),0x80|c&63);
+    else D.push(0xF0|c>>18,0x80|(c>>12&63),0x80|(c>>6&63),0x80|c&63);}
+  const CAP=[0,16,28,44,64,86,108],ECPB=[0,10,16,26,18,24,16],BLK=[0,1,1,1,2,2,4];
+  const ALIGN=[[],[],[6,18],[6,22],[6,26],[6,30],[6,34]];
+  let ver=0; for(let v=1;v<=6;v++) if(D.length<=CAP[v]-2){ver=v;break;}
+  if(!ver) return null;
+
+  const bits=[];const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>i)&1);};
+  push(4,4); push(D.length,8); D.forEach(b=>push(b,8));
+  const total=CAP[ver]*8;
+  for(let i=0;i<4&&bits.length<total;i++)bits.push(0);
+  while(bits.length%8)bits.push(0);
+  const pad=[0xEC,0x11];let pi=0;
+  while(bits.length<total)push(pad[pi++%2],8);
+  const cw=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b);}
+
+  // GF(256)
+  const EXP=new Array(512),LOG=new Array(256);
+  for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D;}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const mul=(a,b)=>(a===0||b===0)?0:EXP[LOG[a]+LOG[b]];
+  const genPoly=n=>{let g=[1];for(let i=0;i<n;i++){const ng=new Array(g.length+1).fill(0);
+    for(let j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],EXP[i]);}g=ng;}return g;};
+  const rs=(msg,n)=>{const g=genPoly(n),out=msg.concat(new Array(n).fill(0));
+    for(let i=0;i<msg.length;i++){const c=out[i];if(c)for(let j=1;j<g.length;j++)out[i+j]^=mul(g[j],c);}
+    return out.slice(msg.length);};
+
+  const nb=BLK[ver],ecLen=ECPB[ver],per=CAP[ver]/nb;
+  const dBlocks=[],eBlocks=[];
+  for(let i=0;i<nb;i++){const d=cw.slice(i*per,(i+1)*per);dBlocks.push(d);eBlocks.push(rs(d,ecLen));}
+  const seq=[];
+  for(let i=0;i<per;i++)for(const b of dBlocks)seq.push(b[i]);
+  for(let i=0;i<ecLen;i++)for(const b of eBlocks)seq.push(b[i]);
+  const stream=[];seq.forEach(b=>{for(let i=7;i>=0;i--)stream.push((b>>i)&1);});
+
+  const size=17+4*ver;
+  const M=Array.from({length:size},()=>new Array(size).fill(0));
+  const R=Array.from({length:size},()=>new Array(size).fill(false));
+  const put=(r,c,v)=>{M[r][c]=v;R[r][c]=true;};
+  const finder=(r,c)=>{for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){
+    const rr=r+i,cc=c+j;if(rr<0||cc<0||rr>=size||cc>=size)continue;
+    const on=(i>=0&&i<=6&&(j===0||j===6))||(j>=0&&j<=6&&(i===0||i===6))||(i>=2&&i<=4&&j>=2&&j<=4);
+    put(rr,cc,on?1:0);}};
+  finder(0,0);finder(0,size-7);finder(size-7,0);
+  for(let i=8;i<size-8;i++){put(6,i,i%2===0?1:0);put(i,6,i%2===0?1:0);}
+  const cen=ALIGN[ver];
+  for(const r of cen)for(const c of cen){
+    if((r<=8&&c<=8)||(r<=8&&c>=size-9)||(r>=size-9&&c<=8))continue;
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+      const on=(Math.abs(i)===2||Math.abs(j)===2||(i===0&&j===0));put(r+i,c+j,on?1:0);}}
+  put(size-8,8,1);
+  for(let i=0;i<15;i++){
+    if(i<6)R[8][i]=true; else if(i<8)R[8][i+1]=true; else if(i===8)R[7][8]=true; else R[14-i][8]=true;
+    if(i<7)R[size-1-i][8]=true; else R[8][size-15+i]=true;
+  }
+
+  let idx=0,dir=-1,row=size-1;
+  for(let col=size-1;col>0;col-=2){
+    if(col===6)col--;
+    for(;;){
+      for(let k=0;k<2;k++){const cc=col-k;
+        if(!R[row][cc]){M[row][cc]=idx<stream.length?stream[idx++]:0;}}
+      row+=dir;
+      if(row<0||row>=size){row-=dir;dir=-dir;break;}
+    }
+  }
+
+  const maskFn=[(i,j)=>(i+j)%2===0,(i,j)=>i%2===0,(i,j)=>j%3===0,(i,j)=>(i+j)%3===0,
+    (i,j)=>(Math.floor(i/2)+Math.floor(j/3))%2===0,(i,j)=>((i*j)%2)+((i*j)%3)===0,
+    (i,j)=>((((i*j)%2)+((i*j)%3))%2)===0,(i,j)=>((((i+j)%2)+((i*j)%3))%2)===0];
+  const fmtBits=m=>{let d=(0<<3)|m,v=d<<10;
+    for(let i=4;i>=0;i--)if(v&(1<<(i+10)))v^=0x537<<i;
+    return ((d<<10)|v)^0x5412;};
+  const penalty=G=>{let p=0;
+    for(let i=0;i<size;i++){for(const line of [G[i],G.map(r=>r[i])]){
+      let run=1;for(let j=1;j<size;j++){if(line[j]===line[j-1])run++;else{if(run>=5)p+=3+(run-5);run=1;}}
+      if(run>=5)p+=3+(run-5);}}
+    for(let i=0;i<size-1;i++)for(let j=0;j<size-1;j++){
+      const v=G[i][j];if(v===G[i][j+1]&&v===G[i+1][j]&&v===G[i+1][j+1])p+=3;}
+    const pat=[1,0,1,1,1,0,1,0,0,0,0];
+    const has=(line,st)=>{for(let k=0;k<11;k++)if(line[st+k]!==pat[k])return false;return true;};
+    const rev=pat.slice().reverse();
+    const has2=(line,st)=>{for(let k=0;k<11;k++)if(line[st+k]!==rev[k])return false;return true;};
+    for(let i=0;i<size;i++){const rw=G[i],cl=G.map(r=>r[i]);
+      for(let j=0;j+11<=size;j++){if(has(rw,j))p+=40;if(has2(rw,j))p+=40;if(has(cl,j))p+=40;if(has2(cl,j))p+=40;}}
+    let dark=0;G.forEach(r=>r.forEach(v=>dark+=v));
+    p+=Math.floor(Math.abs(dark*100/(size*size)-50)/5)*10;
+    return p;};
+
+  let best=null,bestP=Infinity;
+  for(let m=0;m<8;m++){
+    const G=M.map(r=>r.slice());
+    for(let i=0;i<size;i++)for(let j=0;j<size;j++)
+      if(!R[i][j]&&maskFn[m](i,j))G[i][j]^=1;
+    const f=fmtBits(m);
+    for(let i=0;i<15;i++){const b=(f>>(14-i))&1;
+      if(i<6)G[8][i]=b; else if(i<8)G[8][i+1]=b; else if(i===8)G[7][8]=b; else G[14-i][8]=b;
+      if(i<7)G[size-1-i][8]=b; else G[8][size-15+i]=b;}
+    const pp=penalty(G);
+    if(pp<bestP){bestP=pp;best=G;}
+  }
+  return {size:size,modules:best};
+}
+
+
+/* ============================================================
+   상태 · 화면
+   ============================================================ */
+const BUILD="v12";
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem("st4_"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+          set(k,v){try{localStorage.setItem("st4_"+k,JSON.stringify(v));}catch(e){}}};
+let CFG={prep:LS.get("prep",30),talk:LS.get("talk",60),theme:LS.get("themeF","all"),
+         src:LS.get("src","ai"),model:LS.get("model","flux"),auto:LS.get("auto",true),tag:"any"};
+let ST={round:LS.get("round",1),theme:null,words:[],photo:null,cur:null,next:null,
+        phase:"idle",left:0,tid:null,revealed:false,stuck:false,t0:0,elapT:null,autoT:null};
+let STAT={done:LS.get("done",0)};
+let CORS=LS.get("cors",null);          // null=미확인, false=차단됨
+let CSPBLOCK=false;                    // 외부 이미지가 정책으로 막힌 경우
+try{document.addEventListener("securitypolicyviolation",e=>{
+  if(/pollinations/i.test(e.blockedURI||"")) {CSPBLOCK=true;}});}catch(e){}
+
+/* 무료 이미지 서버는 익명 15초에 한 장(회선 단위) — 요청 간격을 강제로 지킨다 */
+const GAP=16000;
+const GATE={
+  at(){try{return +localStorage.getItem("st4_gate")||0;}catch(e){return 0;}},
+  push(ms){try{localStorage.setItem("st4_gate",String(Date.now()+ms));}catch(e){}},
+  wait(){return Math.max(0,GATE.at()-Date.now());}
+};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* 한 장면 안에서만 4단어를 뽑는다 — 현실에 있을 법한 조합이 되도록 */
+function pickScene(){
+  const list=CFG.theme==="all"?SCENES:SCENES.filter(s=>s.theme===CFG.theme);
+  return (list.length?list:SCENES)[Math.floor(RNG()*(list.length||SCENES.length))];
+}
+function pickWords(scene){
+  const place=WORDS[scene.place];
+  const pool=scene.pool.map(n=>WORDS[n]).filter(Boolean);
+  const CAP={place:2,mod:1,act:2,person:1,obj:3};
+  const cnt={place:0,mod:0,act:0,person:0,obj:0};
+  const out=[]; let weak=0;
+  const add=w=>{out.push(w);cnt[w.role]++;if(WEAK.has(w.en))weak++;};
+  if(place) add(place);                        // 장소는 배경으로 반드시 보이므로 항상 포함
+  for(const w of shuffle(pool)){
+    if(out.length>=4)break;
+    if(out.includes(w))continue;
+    if(cnt[w.role]>=CAP[w.role])continue;
+    if(CFG.src==="ai"&&WEAK.has(w.en)&&weak>=1)continue;
+    add(w);
+  }
+  for(const w of shuffle(pool)){
+    if(out.length>=4)break;
+    if(out.includes(w)||cnt[w.role]>=CAP[w.role])continue;
+    add(w);
+  }
+  if(out.length<4&&place&&!out.includes(place)) add(place);
+  return shuffle(out).slice(0,4);
+}
+
+/* ---------- 4단어 → AI 사진 ---------- */
+/* 이미지 프롬프트는 답안 문장이 아니라 시각 요소만 짧게 나열한다 */
+function buildPrompt(scene,place,words){
+  const where=scene&&scene.desc?scene.desc
+    :(place?(PLACEVIS[place.en]||("a "+place.en)):"a classroom");
+  // 작은 것부터 앞에 — 뒤로 갈수록 모델이 버리기 때문에 잘 안 보이는 걸 전경에 둔다
+  const rest=words.filter(w=>w!==place)
+                  .sort((a,b)=>szOf(a)-szOf(b)||rank(a)-rank(b));
+  const shot=rest.length&&szOf(rest[0])===0?"Medium close shot":"Wide shot";
+  const P=["A candid photo of "+where+"."];
+  if(rest[0]) P.push(cap(visOf(rest[0]))+" in the foreground, clearly visible.");
+  const back=rest.slice(1).map(visOf);
+  if(back.length) P.push(cap(back.join(" and "))+" also clearly in the scene.");
+  P.push(shot+", natural daylight, photorealistic, sharp focus.");
+  P.push("No text, no letters, no watermark.");
+  return P.join(" ");
+}
+const imgURL=(p,seed,model)=>"https://image.pollinations.ai/prompt/"+encodeURIComponent(p.slice(0,850))
+  +"?width=1152&height=864&model="+(model||CFG.model)+"&seed="+seed;
+function roundSeed(n){let h=2166136261>>>0;const t="stalk4:"+n;
+  for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return (h>>>0)||1;}
+const keyOf=c=>c&&c.url?("r"+c.seed+"_"+CFG.model+"_"+BUILD):null;
+
+function prepare(seed){
+  RNG=seedRng(seed);
+  let photo=null,scene=null;
+  if(CFG.src==="photo"&&PHOTOS.length){
+    let pool=CFG.theme==="all"?PHOTOS:PHOTOS.filter(x=>x.theme===CFG.theme||x.theme==="any");
+    if(!pool.length)pool=PHOTOS;
+    photo=pool[Math.floor(RNG()*pool.length)];
+    if(photo&&photo.theme&&photo.theme!=="any"){
+      const cand=SCENES.filter(s=>s.theme===photo.theme);
+      if(cand.length) scene=cand[Math.floor(RNG()*cand.length)];
+    }
+  }
+  if(!scene) scene=pickScene();
+  const theme=THEMEBY[scene.theme]||THEMES[0];
+  const place=WORDS[scene.place];
+  const words=pickWords(scene);
+  const fill=scene.pool.map(n=>WORDS[n]).find(w=>w&&w.role==="obj"&&words.indexOf(w)<0);
+  const ans=buildAnswer(theme,words,seed,place,fill);
+  const prompt=buildPrompt(scene,place,words);
+  return {seed:seed,scene:scene,theme:theme,place:place,words:words,photo:photo,ans:ans,prompt:prompt,
+          url:CFG.src==="ai"?imgURL(prompt,seed%99991):null};
+}
+
+/* ---------- 생성 큐 (한 번에 하나, 간격 준수, 결과는 캐시) ---------- */
+const Q=[]; let qBusy=false, qDone=0, qTotal=0;
+const shown={};                          // key -> objectURL
+function enqueue(cur,front){
+  const k=keyOf(cur); if(!k) return;
+  if(Q.some(j=>j.key===k)) return;
+  const job={key:k,url:cur.url,seed:cur.seed,tries:0};
+  if(front)Q.unshift(job); else Q.push(job);
+  qTotal++; renderQueue(); pump();
+}
+async function grab(url){
+  if(CORS!==false){
+    try{
+      const r=await fetch(url,{mode:"cors",cache:"force-cache"});
+      if(r.ok){const b=await r.blob(); if(b&&b.size>2000){if(CORS===null){CORS=true;LS.set("cors",true);}return b;}}
+      if(r.status===429) throw new Error("429");
+    }catch(e){
+      if(String(e.message)==="429") throw e;
+      if(CORS===null){CORS=false;LS.set("cors",false);}
+    }
+  }
+  await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error("img"));im.src=url;});
+  return null;                            // 화면엔 뜨지만 저장은 못 함
+}
+async function pump(){
+  if(qBusy) return;
+  const job=Q[0]; if(!job) return;
+  qBusy=true;
+  try{
+    const cached=await IDB.imgGet(job.key);
+    if(cached){ Q.shift(); qDone++; place(job.key,cached); }
+    else{
+      const w=GATE.wait();
+      if(w>0){ renderQueue(w); await sleep(w+150); }
+      GATE.push(GAP);
+      ST.t0=Date.now(); renderQueue();
+      const blob=await grab(job.url);
+      Q.shift(); qDone++;
+      if(blob) await IDB.imgPut(job.key,blob);
+      place(job.key,blob,job.url);
+    }
+  }catch(e){
+    job.tries++;
+    GATE.push(GAP+3000);
+    if(CSPBLOCK||job.tries>=3){ Q.length=0; qDone=0; qTotal=0; if(job.key===keyOf(ST.cur)) paintStuck(); }
+  }
+  qBusy=false; renderQueue();
+  if(Q.length) setTimeout(pump,250); else {qDone=0;qTotal=0;renderQueue();}
+}
+function place(key,blob,url){
+  if(blob){ try{ if(shown[key]) URL.revokeObjectURL(shown[key]); shown[key]=URL.createObjectURL(blob); }catch(e){} }
+  else if(url){ shown[key]=url; }
+  if(key===keyOf(ST.cur)) paintPhoto(shown[key]);
+}
+
+function newRound(pre){
+  stopTimer(); clearInterval(ST.elapT); clearTimeout(ST.autoT);
+  ST.cur=pre||prepare(roundSeed(ST.round));
+  ST.theme=ST.cur.theme; ST.words=ST.cur.words; ST.photo=ST.cur.photo;
+  ST.phase="idle"; ST.left=CFG.prep; ST.revealed=false; ST.stuck=false; ST.next=null;
+  $("ans").className="ans hidden"; $("ans").innerHTML="";
+  $("btnAns").textContent="정답";
+  $("themeLab").textContent=ST.cur.scene.ko+" · "+ST.round+"번";
+  renderWords(); renderTimer(); renderCounts(); loadImage();
+  const wb=$("whyBox"); if(wb){wb.classList.add("hidden");
+    wb.textContent=ST.cur.url?ST.cur.prompt:"내 사진 모드 — 직접 넣은 사진을 쓰는 중이야.";}
+  const bw=$("btnWhy"); if(bw) bw.textContent="사진에 뭘 요청했는지 보기";
+}
+
+async function loadImage(){
+  clearInterval(ST.elapT);
+  if(CFG.src==="photo"||!ST.cur.url){
+    if(ST.cur.photo) paintPhoto(urlOf(ST.cur.photo)); else paintEmpty();
+    return;
+  }
+  const k=keyOf(ST.cur);
+  if(shown[k]){ paintPhoto(shown[k]); return; }
+  const cached=await IDB.imgGet(k);
+  if(cached){ place(k,cached); return; }
+  paintLoading();
+  ST.elapT=setInterval(renderQueue,1000);
+  enqueue(ST.cur,true);
+  ST.next=prepare(roundSeed(ST.round+1));
+  enqueue(ST.next);                        // 다음 문제는 뒤에서 미리
+}
+
+/* ---------- 사진 영역 ---------- */
+function maybeAutoStart(){
+  if(!CFG.auto||ST.phase!=="idle"||ST.revealed) return;
+  clearTimeout(ST.autoT);
+  ST.autoT=setTimeout(()=>{ if(CFG.auto&&ST.phase==="idle"&&!ST.revealed) startPhase("prep"); },600);
+}
+function paintPhoto(src){
+  clearInterval(ST.elapT);
+  $("shot").innerHTML=`<img src="${src}" alt="영어로 설명할 사진">`
+    +`<span class="tag">${escHtml(ST.cur.scene.ko)}</span>`
+    +`<span class="num">${String(ST.round).padStart(2,"0")}</span>`
+    +(CFG.src==="ai"?`<button class="redo" id="btnRedo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 5v6h-6"/></svg>다른 사진</button>`:"");
+  const r=$("btnRedo");
+  if(r) r.onclick=()=>{ST.cur.seed=(ST.cur.seed+7919)>>>0;
+    ST.cur.url=imgURL(ST.cur.prompt,ST.cur.seed%99991);loadImage();};
+  maybeAutoStart();
+}
+function paintLoading(){
+  $("shot").innerHTML=`<div class="state"><div class="glow"></div>
+    <div class="spin"></div>
+    <span class="big" id="qMsg">이 4단어로 사진 만드는 중…</span>
+    <p class="kw">${ST.words.map(w=>escHtml(w.en)).join(" · ")}</p>
+    <p class="sm">기다리는 동안 <b>시작</b>을 눌러서 키워드만 보고 말해도 돼.</p></div>`;
+}
+function renderQueue(waitMs){
+  const m=$("qMsg");
+  if(m){
+    const w=waitMs!==undefined?waitMs:GATE.wait();
+    if(w>1000) m.textContent="무료 서버 순서 대기 "+Math.ceil(w/1000)+"초";
+    else{
+      const s=ST.t0?Math.round((Date.now()-ST.t0)/1000):0;
+      m.textContent="사진 만드는 중… "+(s?s+"초":"");
+    }
+  }
+  const p=$("preProg");
+  if(p) p.textContent=qTotal?`받는 중 ${qDone}/${qTotal}`:"";
+}
+function paintKwOnly(){
+  clearInterval(ST.elapT);
+  $("shot").innerHTML=`<div class="state">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
+    <span class="big">사진 없이 연습</span>
+    <p class="kw">${ST.words.map(w=>escHtml(w.en)).join(" · ")}</p>
+    <p class="sm">이 4단어로 5~6문장을 만들어봐. 사진이 없을 뿐 연습은 그대로 돼.</p></div>`;
+}
+function paintStuck(){
+  ST.stuck=true; clearInterval(ST.elapT);
+  if(CSPBLOCK){
+    $("shot").innerHTML=`<div class="state">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V7z"/><path d="M9.5 12.2l1.8 1.8 3.4-3.6"/></svg></span>
+      <span class="big">여기선 AI 사진이 안 나와</span>
+      <p class="sm">claude.ai 링크는 보안 정책상 외부 이미지를 아예 못 불러와. <b>파일을 인터넷에 올린 주소</b>에서 열면 사진이 생성돼. 여기서도 키워드 연습이랑 <b>내 사진</b>은 그대로 쓸 수 있어.</p>
+      <div class="row"><button class="pill" id="btnKw">키워드로 연습</button>
+      <button class="pill q" id="btnMine2">내 사진 넣기</button></div></div>`;
+    $("btnMine2").onclick=()=>{CFG.src="photo";LS.set("src","photo");renderCounts();reseed();openLib();};
+  }else{
+    $("shot").innerHTML=`<div class="state">
+      <span class="big">지금은 사진 순서가 밀렸어</span>
+      <p class="sm">무료 이미지 서버가 <b>회선 하나당 15초에 한 장</b>만 만들어줘. 같은 와이파이에서 여럿이 쓰거나 창을 여러 개 열면 계속 밀려. <b>창을 하나만 남기고</b>, 설정에서 <b>미리 받아두기</b>를 돌려두면 다음부터는 안 기다려도 돼.</p>
+      <div class="row"><button class="pill" id="btnKw">키워드로 연습</button>
+      <button class="pill q" id="btnRetry">다시 시도</button></div></div>`;
+    $("btnRetry").onclick=()=>{GATE.push(1000);loadImage();};
+  }
+  $("btnKw").onclick=paintKwOnly;
+}
+function paintEmpty(){
+  $("shot").innerHTML=`<div class="state">
+    <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3.5 16.5l4.8-4.3 3.4 3 3-2.4 5.8 5"/></svg></span>
+    <span class="big">내 사진을 넣어봐</span>
+    <p class="sm">지금은 '내 사진' 모드야. 수업에서 쓰는 AI 이미지를 넣으면 그 사진으로 연습할 수 있어.</p>
+    <div class="row"><button class="pill" id="btnAdd">사진 추가</button>
+    <button class="pill q" id="btnAI">AI로 만들기</button></div></div>`;
+  $("btnAdd").onclick=openLib;
+  $("btnAI").onclick=()=>{CFG.src="ai";LS.set("src","ai");renderCounts();reseed();};
+}
+function renderWords(){
+  $("words").innerHTML=ST.words.map(w=>
+    `<li><span class="en">${escHtml(w.en)}</span><span class="ko">${escHtml(w.ko)}</span></li>`).join("");
+}
+function renderCounts(){
+  const n=PHOTOS.length,d=$("libDot");
+  d.textContent=n; d.classList.toggle("hidden",n===0);
+  $("srcTag").textContent=CFG.src==="ai"?"AI 생성":"내 사진";
+  const s=$("statBox");
+  if(s) s.innerHTML=`<span>푼 문제 <b>${STAT.done}</b></span><span>내 사진 <b>${n}</b>장</span><span>받아둔 사진 <b id="cacheN">–</b></span>`;
+  IDB.imgKeys().then(k=>{const c=$("cacheN"); if(c)c.textContent=k.length;});
+}
+
+/* ---------- 타이머 ---------- */
+const CIRC=351.9;
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.max(0,s)%60).padStart(2,"0");
+function renderTimer(){
+  const total=ST.phase==="speak"?CFG.talk:CFG.prep, left=Math.max(0,ST.left);
+  $("clock").textContent=mmss(left);
+  $("prog").style.strokeDashoffset=String(CIRC*(1-Math.min(1,left/total)));
+  $("ring").className="ring"+(ST.phase==="speak"?" go2":"");
+  const st=$("stage"),h=$("hint"),g=$("btnGo");
+  g.disabled=false;
+  g.className="btn go"+(ST.phase==="speak"?" hotbtn":"");
+  if(ST.phase==="idle"){st.textContent="준비";
+    h.innerHTML=CFG.auto?"사진이 뜨면 <b>자동으로 시작</b>돼":"사진 보고 준비되면 <b>시작</b>";
+    g.textContent="시작";}
+  else if(ST.phase==="prep"){st.textContent="준비 중";
+    h.innerHTML="머릿속으로 <b>3단계</b> 짜기 — 도입 · 전개 · 결론";g.textContent="바로 말하기";}
+  else if(ST.phase==="speak"){st.textContent="말하는 중";
+    h.innerHTML="소리 내서 <b>5~6문장</b> · 키워드 4개 전부";g.textContent="끝내기";}
+  else{st.textContent="완료";h.innerHTML="아래 <b>정답</b>이랑 비교해보기";g.textContent="다시 말해보기";}
+}
+function stopTimer(){if(ST.tid){clearInterval(ST.tid);ST.tid=null;}}
+function startPhase(ph){
+  stopTimer(); ST.phase=ph; ST.left=ph==="speak"?CFG.talk:CFG.prep; renderTimer();
+  ST.tid=setInterval(()=>{
+    ST.left--;
+    if(ST.left<=0){
+      if(ST.phase==="prep"){buzz();startPhase("speak");return;}
+      stopTimer();ST.phase="done";ST.left=0;buzz();renderTimer();
+      STAT.done++;LS.set("done",STAT.done);renderCounts();
+      if(!ST.revealed)reveal();
+      return;
+    }
+    renderTimer();
+  },1000);
+}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(70);}catch(e){}}
+$("btnGo").onclick=()=>{
+  if(ST.phase==="idle")startPhase("prep");
+  else if(ST.phase==="prep")startPhase("speak");
+  else if(ST.phase==="speak"){stopTimer();ST.phase="done";renderTimer();
+    STAT.done++;LS.set("done",STAT.done);renderCounts();if(!ST.revealed)reveal();}
+  else{ST.phase="idle";ST.left=CFG.prep;renderTimer();}
+};
+
+/* ---------- 정답 ---------- */
+function reveal(){
+  const a=$("ans"),ans=ST.cur.ans;
+  const blk=(cls,n,t,sub,list)=>list.length?`
+    <section class="step ${cls} fade">
+      <div class="hd"><span class="n">${n}</span><span class="ti">${t}<small>${sub}</small></span>
+      <span class="ct">${list.length}문장</span></div>
+      <div class="bd">${list.map(s=>`<div class="line"><span class="fm">${escHtml(s.fm)}</span>
+        <div class="eng">${markUp(s.en,ST.words)}</div><div class="why">${escHtml(s.ko)}</div></div>`).join("")}</div>
+    </section>`:"";
+  a.innerHTML=`<div class="ahead"><h2>이렇게 말하면 돼</h2><span>총 ${ans.all.length}문장</span></div>`
+    +blk("s1","1","도입부","첫 문장",ans.s1)
+    +blk("s2","2","전개부","세부 묘사",ans.s2)
+    +blk("s3","3","결론부","추론과 의견",ans.s3)
+    +`<div class="memo fade"><h3>감점 안 당하려면</h3><ul>
+      <li><span>밑줄 친 게 오늘의 필수 키워드 4개야. 네가 말할 때도 <b>4개 전부</b> 들어가야 해.</span></li>
+      <li><span>인물 동작은 <b>be + V-ing</b>. "One person points…"라고 하면 바로 감점.</span></li>
+      <li><span>사물은 <b>There is / There are</b> 수 일치 + on, in, near 같은 구체적 위치.</span></li>
+      <li><span>통째로 외우지 말고 공식만 가져가서 네 문장으로 바꿔.</span></li>
+    </ul></div>`;
+  a.classList.remove("hidden"); ST.revealed=true; $("btnAns").textContent="닫기";
+}
+$("btnAns").onclick=()=>{
+  const a=$("ans");
+  if(!ST.revealed){reveal();a.scrollIntoView({behavior:"smooth",block:"start"});return;}
+  a.classList.toggle("hidden");
+  $("btnAns").textContent=a.classList.contains("hidden")?"정답":"닫기";
+};
+$("btnNext").onclick=()=>{ST.round++;LS.set("round",ST.round);newRound(ST.next);
+  window.scrollTo({top:0,behavior:"smooth"});};
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||document.querySelector(".sheet.open"))return;
+  if(e.code==="Space"){e.preventDefault();$("btnGo").click();}
+  if(e.key==="n"||e.key==="N")$("btnNext").click();
+});
+
+/* ---------- 시트 ---------- */
+function segs(el,opts,cur,cb){
+  el.innerHTML=opts.map(o=>`<button class="seg${String(o.v)===String(cur)?" on":""}" data-v="${o.v}">${o.t}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest(".seg");if(b)cb(b.dataset.v);};
+}
+const TAGOPTS=[{v:"any",t:"주제 없음"}].concat(THEMES.map(t=>({v:t.id,t:t.ko})));
+function drawLib(){
+  segs($("segTag"),TAGOPTS,CFG.tag,v=>{CFG.tag=v;drawLib();});
+  $("grid").innerHTML=PHOTOS.map(p=>{
+    const t=p.theme==="any"?"주제 없음":(THEMEBY[p.theme]?THEMEBY[p.theme].ko:"주제 없음");
+    return `<div class="cell"><img src="${urlOf(p)}" alt=""><span class="tg">${escHtml(t)}</span>
+      <button class="x" data-id="${p.id}" aria-label="삭제">×</button></div>`;}).join("");
+  $("libTip").textContent=PHOTOS.length
+    ? "주제를 붙여두면 그 사진이 나올 때 같은 주제 키워드가 나와서 더 자연스러워."
+    : "구글 슬라이드에서 [파일 → 다운로드 → JPEG]로 받거나 화면을 캡처해서 넣으면 돼. 여러 장 한 번에 선택 가능.";
+  renderCounts();
+}
+$("grid").onclick=async e=>{
+  const b=e.target.closest(".x"); if(!b) return;
+  const id=b.dataset.id, i=PHOTOS.findIndex(p=>p.id===id);
+  if(i>=0){if(PHOTOS[i].url)URL.revokeObjectURL(PHOTOS[i].url);PHOTOS.splice(i,1);}
+  await IDB.del(id); drawLib();
+  if(CFG.src==="photo"&&ST.photo&&ST.photo.id===id) newRound();
+};
+$("btnPick").onclick=()=>$("fileIn").click();
+$("fileIn").onchange=async e=>{
+  const files=[...e.target.files]; e.target.value="";
+  if(!files.length) return;
+  const label=$("btnPick").innerHTML; $("btnPick").textContent="넣는 중…";
+  for(const f of files){
+    if(!/^image\//.test(f.type)) continue;
+    try{
+      const blob=await shrink(f,1400);
+      const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+                 theme:CFG.tag,blob:blob,added:Date.now()};
+      const ok=await IDB.put(rec); PHOTOS.push(rec);
+      if(!ok&&PHOTOS.length===1)$("libTip").textContent="이 브라우저에 저장이 안 돼서 새로고침하면 사진이 사라져.";
+    }catch(err){}
+  }
+  $("btnPick").innerHTML=label; drawLib();
+  if(CFG.src==="photo"&&!ST.photo) newRound();
+};
+function openLib(){drawLib();$("libSheet").classList.add("open");}
+$("btnWhy").onclick=()=>{const b=$("whyBox");b.classList.toggle("hidden");
+  $("btnWhy").textContent=b.classList.contains("hidden")?"사진에 뭘 요청했는지 보기":"접기";};
+$("btnLib").onclick=openLib;
+$("btnLibX").onclick=()=>$("libSheet").classList.remove("open");
+$("libSheet").onclick=e=>{if(e.target===$("libSheet"))$("libSheet").classList.remove("open");};
+
+function reseed(){
+  ST.next=null; ST.cur=prepare(roundSeed(ST.round));
+  ST.theme=ST.cur.theme; ST.words=ST.cur.words; ST.photo=ST.cur.photo;
+  $("themeLab").textContent=ST.cur.scene.ko+" · "+ST.round+"번";
+  renderWords(); renderCounts(); loadImage();
+}
+function drawSet(){
+  segs($("segSrc"),[{v:"ai",t:"AI 자동 생성"},{v:"photo",t:"내 사진"}],CFG.src,v=>{
+    CFG.src=v;LS.set("src",v);drawSet();reseed();});
+  segs($("segAuto"),[{v:"on",t:"자동 시작"},{v:"off",t:"직접 누르기"}],CFG.auto?"on":"off",v=>{
+    CFG.auto=(v==="on");LS.set("auto",CFG.auto);drawSet();renderTimer();});
+  segs($("segModel"),[{v:"flux",t:"고화질"},{v:"turbo",t:"빠르게 (화질 낮음)"}],CFG.model,v=>{
+    CFG.model=v;LS.set("model",v);drawSet();reseed();});
+  segs($("segPrep"),[{v:15,t:"15초"},{v:30,t:"30초"},{v:45,t:"45초"}],CFG.prep,v=>{
+    CFG.prep=+v;LS.set("prep",CFG.prep);if(ST.phase==="idle"){ST.left=CFG.prep;renderTimer();}drawSet();});
+  segs($("segTalk"),[{v:45,t:"45초"},{v:60,t:"60초"},{v:90,t:"90초"}],CFG.talk,v=>{
+    CFG.talk=+v;LS.set("talk",CFG.talk);drawSet();});
+  segs($("segTheme"),[{v:"all",t:"전체"}].concat(THEMES.map(t=>({v:t.id,t:t.ko}))),CFG.theme,v=>{
+    CFG.theme=v;LS.set("themeF",v);drawSet();reseed();});
+  renderCounts(); renderQueue();
+  const w=$("preWarn");
+  if(w) w.textContent = CSPBLOCK
+    ? "지금 주소(claude.ai 링크)에서는 사진을 아예 못 받아. 올린 주소에서 열어야 돼."
+    : (CORS===false ? "지금 주소에서는 받은 사진을 저장할 수 없어 — https 주소에 올려서 열면 저장돼." : "");
+}
+$("btnPre").onclick=()=>{
+  for(let i=0;i<20;i++) enqueue(prepare(roundSeed(ST.round+i)));
+  renderQueue();
+};
+$("btnClearCache").onclick=async()=>{
+  await IDB.imgClear();
+  Object.keys(shown).forEach(k=>{try{if(shown[k].startsWith("blob:"))URL.revokeObjectURL(shown[k]);}catch(e){}delete shown[k];});
+  renderCounts();
+};
+$("btnSet").onclick=()=>{drawSet();$("setSheet").classList.add("open");};
+$("btnSetX").onclick=()=>$("setSheet").classList.remove("open");
+$("setSheet").onclick=e=>{if(e.target===$("setSheet"))$("setSheet").classList.remove("open");};
+$("btnReset").onclick=()=>{STAT.done=0;LS.set("done",0);ST.round=1;LS.set("round",1);drawSet();newRound();};
+
+$("btnQR").onclick=()=>{
+  const box=$("qrBox");
+  if(!box.classList.contains("hidden")){box.classList.add("hidden");$("btnQR").textContent="QR 코드 만들기";return;}
+  const url=location.href.split("#")[0], q=qrMake(url);
+  box.classList.remove("hidden"); box.innerHTML="";
+  if(!q){box.innerHTML='<p class="h">주소가 너무 길어서 QR로 못 만들어.</p>';return;}
+  const quiet=4,n=q.size,px=Math.max(4,Math.floor(240/(n+quiet*2))),W=(n+quiet*2)*px;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=W;
+  const g=cv.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,W,W);g.fillStyle="#111a20";
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.modules[r][c])g.fillRect((c+quiet)*px,(r+quiet)*px,px,px);
+  box.appendChild(cv);
+  const u=document.createElement("p");u.className="u";u.textContent=url;box.appendChild(u);
+  const local=/^(file:|about:)/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname);
+  const h=document.createElement("p");h.className="h";
+  h.innerHTML=local
+    ? '<span class="bad">이건 네 컴퓨터 안의 파일 주소라 친구들은 못 열어.</span> 파일을 인터넷에 올린 다음, 그 주소에서 이 버튼을 눌러야 진짜 QR이 나와.'
+    : "이 QR을 찍으면 바로 이 페이지가 열려. 캡처하거나 인쇄해서 뿌리면 돼.";
+  box.appendChild(h);
+  $("btnQR").textContent="QR 코드 숨기기";
+};
+
+const sysDark=()=>window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+const savedMode=LS.get("mode",null);
+if(savedMode)document.documentElement.setAttribute("data-theme",savedMode);
+$("btnTheme").onclick=()=>{
+  const cur=document.documentElement.getAttribute("data-theme")||(sysDark()?"dark":"light");
+  const nx=cur==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",nx);LS.set("mode",nx);
+};
+
+(async()=>{
+  await IDB.open();
+  if(LS.get("build",null)!==BUILD){ await IDB.imgClear(); LS.set("build",BUILD); }
+  PHOTOS=(await IDB.all()).sort((a,b)=>a.added-b.added);
+  $("verTag").textContent=BUILD;
+  newRound();
+})();
+</script>
+
+</body></html>
